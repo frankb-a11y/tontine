@@ -19,14 +19,16 @@ import {
   Smartphone,
   CheckCircle,
   Loader2,
-  ArrowLeft
+  ArrowLeft,
+  Car,
+  Building,
+  User
 } from "lucide-react";
 
-// PayPal Client ID - In production, use environment variable
-const PAYPAL_CLIENT_ID = "test"; // Replace with actual PayPal client ID
+const PAYPAL_CLIENT_ID = "test";
 
 export const BookingPage = () => {
-  const { id } = useParams();
+  const { type, id } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, token } = useAuth();
@@ -38,15 +40,14 @@ export const BookingPage = () => {
   const [booking, setBooking] = useState(null);
   const [paymentInfo, setPaymentInfo] = useState(null);
 
-  // Get data from location state
-  const { apartment, checkIn, checkOut, guests, totalPrice } = location.state || {};
+  const { item, itemType, checkIn, checkOut, guests, withDriver, totalPrice } = location.state || {};
 
   useEffect(() => {
-    if (!apartment || !checkIn || !checkOut) {
+    if (!item || !checkIn || !checkOut) {
       toast.error("Informations de réservation manquantes");
-      navigate(`/apartments/${id}`);
+      navigate(type === "car" ? `/cars/${id}` : `/apartments/${id}`);
     }
-  }, [apartment, checkIn, checkOut, navigate, id]);
+  }, [item, checkIn, checkOut, navigate, type, id]);
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('fr-CM', { style: 'decimal' }).format(price);
@@ -58,10 +59,12 @@ export const BookingPage = () => {
       const response = await axios.post(
         `${API}/bookings`,
         {
-          apartment_id: id,
+          item_type: itemType,
+          item_id: id,
           check_in: checkIn,
           check_out: checkOut,
-          guests,
+          guests: guests || 1,
+          with_driver: withDriver || false,
           payment_method: paymentMethod
         },
         {
@@ -133,28 +136,29 @@ export const BookingPage = () => {
       await initiatePayment(bookingData);
       setStep(2);
     } catch (error) {
-      // Error already handled
+      // Error handled
     } finally {
       setLoading(false);
     }
   };
 
   const handleOrangeMoneyConfirm = () => {
-    // In a real implementation, this would verify the payment via Orange Money API
-    // For now, we simulate confirmation
     confirmPayment();
   };
 
-  if (!apartment) return null;
+  if (!item) return null;
+
+  const itemTitle = itemType === "car" ? `${item.brand} ${item.model}` : item.title;
+  const itemImage = item.images?.[0] || (itemType === "car" 
+    ? "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=200"
+    : "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=200");
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] py-8" data-testid="booking-page">
       <div className="max-w-4xl mx-auto px-4 md:px-8">
-        {/* Back Button */}
         <button
           onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-stone-600 hover:text-stone-900 mb-6"
-          data-testid="back-btn"
         >
           <ArrowLeft className="w-5 h-5" />
           Retour
@@ -166,9 +170,7 @@ export const BookingPage = () => {
             <div key={s} className="flex items-center gap-2">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                  step >= s
-                    ? "bg-[#1A4D2E] text-white"
-                    : "bg-stone-200 text-stone-500"
+                  step >= s ? "bg-[#1A4D2E] text-white" : "bg-stone-200 text-stone-500"
                 }`}
               >
                 {step > s ? <CheckCircle className="w-5 h-5" /> : s}
@@ -190,17 +192,11 @@ export const BookingPage = () => {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-                    {/* Orange Money */}
                     <div className="relative">
-                      <RadioGroupItem
-                        value="orange_money"
-                        id="orange_money"
-                        className="peer sr-only"
-                      />
+                      <RadioGroupItem value="orange_money" id="orange_money" className="peer sr-only" />
                       <Label
                         htmlFor="orange_money"
                         className="flex items-center gap-4 p-4 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#FF6600] peer-data-[state=checked]:bg-[#FF6600]/5 transition-all"
-                        data-testid="payment-orange-money"
                       >
                         <div className="w-12 h-12 rounded-xl bg-[#FF6600] flex items-center justify-center">
                           <Smartphone className="w-6 h-6 text-white" />
@@ -212,17 +208,11 @@ export const BookingPage = () => {
                       </Label>
                     </div>
 
-                    {/* PayPal */}
                     <div className="relative">
-                      <RadioGroupItem
-                        value="paypal"
-                        id="paypal"
-                        className="peer sr-only"
-                      />
+                      <RadioGroupItem value="paypal" id="paypal" className="peer sr-only" />
                       <Label
                         htmlFor="paypal"
                         className="flex items-center gap-4 p-4 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#003087] peer-data-[state=checked]:bg-[#003087]/5 transition-all"
-                        data-testid="payment-paypal"
                       >
                         <div className="w-12 h-12 rounded-xl bg-[#003087] flex items-center justify-center">
                           <CreditCard className="w-6 h-6 text-white" />
@@ -235,7 +225,6 @@ export const BookingPage = () => {
                     </div>
                   </RadioGroup>
 
-                  {/* Phone Number for Orange Money */}
                   {paymentMethod === "orange_money" && (
                     <div className="space-y-2 animate-fade-in-up">
                       <Label htmlFor="phone">Numéro Orange Money</Label>
@@ -246,7 +235,6 @@ export const BookingPage = () => {
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         className="h-12 rounded-xl"
-                        data-testid="orange-money-phone-input"
                       />
                     </div>
                   )}
@@ -255,7 +243,6 @@ export const BookingPage = () => {
                     onClick={handleProceedToPayment}
                     className="w-full h-12 rounded-full bg-[#D97757] hover:bg-[#D97757]/90 btn-press"
                     disabled={loading}
-                    data-testid="proceed-to-payment-btn"
                   >
                     {loading ? (
                       <>
@@ -279,7 +266,7 @@ export const BookingPage = () => {
                 </CardHeader>
                 <CardContent>
                   {paymentMethod === "orange_money" ? (
-                    <div className="space-y-6" data-testid="orange-money-instructions">
+                    <div className="space-y-6">
                       <div className="bg-[#FF6600]/10 p-6 rounded-2xl">
                         <h3 className="font-semibold text-lg mb-4">Instructions de paiement</h3>
                         <ol className="space-y-3 text-stone-700">
@@ -299,23 +286,18 @@ export const BookingPage = () => {
                             <span className="w-6 h-6 rounded-full bg-[#FF6600] text-white flex items-center justify-center text-sm flex-shrink-0">4</span>
                             <span>Entrez le montant: <strong>{formatPrice(paymentInfo.amount)} XAF</strong></span>
                           </li>
-                          <li className="flex gap-3">
-                            <span className="w-6 h-6 rounded-full bg-[#FF6600] text-white flex items-center justify-center text-sm flex-shrink-0">5</span>
-                            <span>Confirmez avec votre code PIN</span>
-                          </li>
                         </ol>
                       </div>
 
                       <Button
                         onClick={handleOrangeMoneyConfirm}
                         className="w-full h-12 rounded-full bg-[#FF6600] hover:bg-[#FF6600]/90 btn-press"
-                        data-testid="confirm-orange-payment-btn"
                       >
                         J'ai effectué le paiement
                       </Button>
                     </div>
                   ) : (
-                    <div className="space-y-4" data-testid="paypal-payment">
+                    <div className="space-y-4">
                       <p className="text-stone-600 mb-4">
                         Montant: <strong>{formatPrice(paymentInfo.amount_usd)} USD</strong> ({formatPrice(paymentInfo.amount_xaf)} XAF)
                       </p>
@@ -325,14 +307,10 @@ export const BookingPage = () => {
                           style={{ layout: "vertical" }}
                           createOrder={(data, actions) => {
                             return actions.order.create({
-                              purchase_units: [
-                                {
-                                  amount: {
-                                    value: paymentInfo.amount_usd.toString()
-                                  },
-                                  description: `Réservation ApartCam - ${apartment.title}`
-                                }
-                              ]
+                              purchase_units: [{
+                                amount: { value: paymentInfo.amount_usd.toString() },
+                                description: `Réservation ApartCam - ${itemTitle}`
+                              }]
                             });
                           }}
                           onApprove={async (data, actions) => {
@@ -352,7 +330,7 @@ export const BookingPage = () => {
             )}
 
             {step === 3 && (
-              <Card className="rounded-2xl border-stone-200" data-testid="booking-confirmation">
+              <Card className="rounded-2xl border-stone-200">
                 <CardContent className="py-12 text-center">
                   <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
                     <CheckCircle className="w-10 h-10 text-green-600" />
@@ -361,20 +339,13 @@ export const BookingPage = () => {
                     Réservation confirmée!
                   </h2>
                   <p className="text-stone-600 mb-8">
-                    Votre réservation a été confirmée. Un email de confirmation vous sera envoyé.
+                    Votre réservation a été confirmée. Vous pouvez contacter le propriétaire via WhatsApp.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      onClick={() => navigate("/profile")}
-                      variant="outline"
-                      className="rounded-full px-8"
-                    >
+                    <Button onClick={() => navigate("/profile")} variant="outline" className="rounded-full px-8">
                       Voir mes réservations
                     </Button>
-                    <Button
-                      onClick={() => navigate("/")}
-                      className="rounded-full px-8 bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
-                    >
+                    <Button onClick={() => navigate("/")} className="rounded-full px-8 bg-[#1A4D2E] hover:bg-[#1A4D2E]/90">
                       Retour à l'accueil
                     </Button>
                   </div>
@@ -383,24 +354,31 @@ export const BookingPage = () => {
             )}
           </div>
 
-          {/* Booking Summary Sidebar */}
+          {/* Booking Summary */}
           <div className="lg:col-span-1">
             <Card className="sticky top-24 rounded-2xl border-stone-200">
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg mb-4">Récapitulatif</h3>
                 
-                {/* Apartment Info */}
                 <div className="flex gap-4 mb-6">
                   <img
-                    src={apartment.images?.[0] || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=200"}
-                    alt={apartment.title}
+                    src={itemImage}
+                    alt={itemTitle}
                     className="w-20 h-20 rounded-xl object-cover"
                   />
                   <div>
-                    <h4 className="font-medium text-stone-900">{apartment.title}</h4>
+                    <div className="flex items-center gap-2 mb-1">
+                      {itemType === "car" ? (
+                        <Car className="w-4 h-4 text-[#1A4D2E]" />
+                      ) : (
+                        <Building className="w-4 h-4 text-[#1A4D2E]" />
+                      )}
+                      <span className="text-xs text-stone-500 uppercase">{itemType === "car" ? "Voiture" : "Appartement"}</span>
+                    </div>
+                    <h4 className="font-medium text-stone-900">{itemTitle}</h4>
                     <p className="text-sm text-stone-500 flex items-center gap-1">
                       <MapPin className="w-3 h-3" />
-                      {apartment.city}
+                      {item.city}
                     </p>
                   </div>
                 </div>
@@ -412,10 +390,18 @@ export const BookingPage = () => {
                       {format(new Date(checkIn), "d MMM", { locale: fr })} - {format(new Date(checkOut), "d MMM yyyy", { locale: fr })}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 text-stone-600">
-                    <Users className="w-4 h-4" />
-                    <span>{guests} voyageur{guests > 1 ? 's' : ''}</span>
-                  </div>
+                  {itemType === "apartment" && (
+                    <div className="flex items-center gap-3 text-stone-600">
+                      <Users className="w-4 h-4" />
+                      <span>{guests} voyageur{guests > 1 ? 's' : ''}</span>
+                    </div>
+                  )}
+                  {itemType === "car" && withDriver && (
+                    <div className="flex items-center gap-3 text-stone-600">
+                      <User className="w-4 h-4" />
+                      <span>Avec chauffeur</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="border-t border-stone-200 pt-4 mt-4">
@@ -423,6 +409,7 @@ export const BookingPage = () => {
                     <span>Total</span>
                     <span>{formatPrice(totalPrice)} XAF</span>
                   </div>
+                  <p className="text-xs text-stone-500 mt-1">Commission 10% incluse</p>
                 </div>
               </CardContent>
             </Card>
