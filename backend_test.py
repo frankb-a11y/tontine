@@ -578,10 +578,25 @@ def main():
     tester.test_get_featured_apartments()
     tester.test_get_apartments_with_filters()
     
+    # Cars API Tests (NEW in v2)
+    tester.test_get_cars()
+    tester.test_get_featured_cars()
+    tester.test_get_specific_car()
+    tester.test_car_availability()
+    
     # Authentication Tests
     tester.test_user_registration()
     tester.test_user_login()
     tester.test_get_user_profile()
+    
+    # Admin Tests (NEW in v2)
+    tester.test_admin_login()
+    tester.test_admin_stats()
+    tester.test_admin_users()
+    
+    # KYC Tests (NEW in v2)
+    tester.test_kyc_status()
+    tester.test_kyc_submit()
     
     # Apartment Management Tests
     tester.test_create_apartment()
@@ -589,8 +604,9 @@ def main():
     tester.test_get_apartment_availability()
     tester.test_my_apartments()
     
-    # Booking Tests
-    tester.test_create_booking()
+    # Booking Tests (Updated for v2)
+    tester.test_create_apartment_booking()
+    tester.test_create_car_booking()
     tester.test_get_my_bookings()
     tester.test_payment_initiation()
     
