@@ -8,7 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Home, User, LogOut, Menu, X, LayoutDashboard, Building } from "lucide-react";
+import { Badge } from "./ui/badge";
+import { Home, User, LogOut, Menu, X, LayoutDashboard, Car, Building, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 
 export const Navbar = () => {
@@ -19,6 +20,17 @@ export const Navbar = () => {
   const handleLogout = async () => {
     await logout();
     navigate("/");
+  };
+
+  const getKYCBadge = () => {
+    if (!user) return null;
+    if (user.kyc_status === "verified") {
+      return <Badge className="ml-2 bg-green-500 text-xs">Vérifié</Badge>;
+    }
+    if (user.kyc_status === "pending") {
+      return <Badge className="ml-2 bg-yellow-500 text-xs">En cours</Badge>;
+    }
+    return null;
   };
 
   return (
@@ -37,18 +49,37 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center gap-8">
             <Link 
               to="/apartments" 
-              className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors"
+              className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
               data-testid="nav-apartments"
             >
+              <Building className="w-4 h-4" />
               Appartements
             </Link>
-            {user?.is_owner && (
+            <Link 
+              to="/cars" 
+              className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
+              data-testid="nav-cars"
+            >
+              <Car className="w-4 h-4" />
+              Voitures
+            </Link>
+            {user?.role === "owner" && (
               <Link 
                 to="/dashboard" 
                 className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors"
                 data-testid="nav-dashboard"
               >
                 Dashboard
+              </Link>
+            )}
+            {user?.role === "admin" && (
+              <Link 
+                to="/admin" 
+                className="text-[#D97757] hover:text-[#D97757]/80 font-medium transition-colors flex items-center gap-1"
+                data-testid="nav-admin"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Admin
               </Link>
             )}
           </div>
@@ -71,6 +102,7 @@ export const Navbar = () => {
                       </div>
                     )}
                     <span className="font-medium text-stone-700">{user.name?.split(' ')[0]}</span>
+                    {getKYCBadge()}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
@@ -82,6 +114,21 @@ export const Navbar = () => {
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     Dashboard
                   </DropdownMenuItem>
+                  {user.kyc_status !== "verified" && (
+                    <DropdownMenuItem onClick={() => navigate('/kyc')} data-testid="menu-kyc">
+                      <ShieldCheck className="mr-2 h-4 w-4" />
+                      Vérifier mon identité
+                    </DropdownMenuItem>
+                  )}
+                  {user.role === "admin" && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => navigate('/admin')} className="text-[#D97757]">
+                        <ShieldCheck className="mr-2 h-4 w-4" />
+                        Administration
+                      </DropdownMenuItem>
+                    </>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-red-600" data-testid="menu-logout">
                     <LogOut className="mr-2 h-4 w-4" />
@@ -121,11 +168,19 @@ export const Navbar = () => {
             <div className="flex flex-col gap-2">
               <Link 
                 to="/apartments" 
-                className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
+                className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
                 onClick={() => setMobileMenuOpen(false)}
-                data-testid="mobile-nav-apartments"
               >
+                <Building className="w-4 h-4" />
                 Appartements
+              </Link>
+              <Link 
+                to="/cars" 
+                className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Car className="w-4 h-4" />
+                Voitures
               </Link>
               {user ? (
                 <>
@@ -133,7 +188,6 @@ export const Navbar = () => {
                     to="/dashboard" 
                     className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
-                    data-testid="mobile-nav-dashboard"
                   >
                     Dashboard
                   </Link>
@@ -141,14 +195,21 @@ export const Navbar = () => {
                     to="/profile" 
                     className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
-                    data-testid="mobile-nav-profile"
                   >
                     Mon Profil
                   </Link>
+                  {user.role === "admin" && (
+                    <Link 
+                      to="/admin" 
+                      className="px-4 py-3 text-[#D97757] hover:bg-stone-100 rounded-lg"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      Administration
+                    </Link>
+                  )}
                   <button 
                     onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
                     className="px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg text-left"
-                    data-testid="mobile-logout"
                   >
                     Déconnexion
                   </button>
@@ -159,7 +220,6 @@ export const Navbar = () => {
                     to="/login" 
                     className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
-                    data-testid="mobile-nav-login"
                   >
                     Connexion
                   </Link>
@@ -167,7 +227,6 @@ export const Navbar = () => {
                     to="/register" 
                     className="px-4 py-3 text-[#1A4D2E] font-medium hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
-                    data-testid="mobile-nav-register"
                   >
                     S'inscrire
                   </Link>
