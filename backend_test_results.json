@@ -1,0 +1,864 @@
+{
+  "summary": {
+    "total_tests": 19,
+    "passed_tests": 11,
+    "failed_tests": 8,
+    "success_rate": 57.89473684210527
+  },
+  "detailed_results": [
+    {
+      "test": "API Root",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "message": "ApartCam API - R\u00e9servation d'appartements au Cameroun"
+      }
+    },
+    {
+      "test": "Seed Database",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "message": "Database already seeded",
+        "count": 6
+      }
+    },
+    {
+      "test": "Get Cities",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "name": "Douala",
+          "apartments_count": 2
+        },
+        {
+          "name": "Yaound\u00e9",
+          "apartments_count": 2
+        },
+        {
+          "name": "Bafoussam",
+          "apartments_count": 0
+        },
+        {
+          "name": "Bamenda",
+          "apartments_count": 0
+        },
+        {
+          "name": "Garoua",
+          "apartments_count": 0
+        },
+        {
+          "name": "Maroua",
+          "apartments_count": 0
+        },
+        {
+          "name": "Kribi",
+          "apartments_count": 1
+        },
+        {
+          "name": "Limbe",
+          "apartments_count": 1
+        }
+      ]
+    },
+    {
+      "test": "Get Featured Apartments",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_026dd9ae1ec5",
+          "owner_id": "system",
+          "title": "Villa de Luxe \u00e0 Kribi",
+          "description": "Villa en bord de mer avec piscine priv\u00e9e. Parfait pour vacances en famille ou entre amis. Personnel de maison disponible.",
+          "location": "Kribi Plage",
+          "city": "Kribi",
+          "price_per_night": 85000.0,
+          "bedrooms": 4,
+          "bathrooms": 3,
+          "amenities": [
+            "Piscine",
+            "Vue mer",
+            "WiFi",
+            "Climatisation",
+            "Personnel",
+            "Parking",
+            "Jardin"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+          ],
+          "whatsapp_number": "+237680000003",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 32,
+          "created_at": "2026-02-12T11:17:16.990172+00:00"
+        },
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        },
+        {
+          "apartment_id": "apt_eac22f7e8581",
+          "owner_id": "system",
+          "title": "Loft Artistique \u00e0 Nlongkak",
+          "description": "Loft unique avec d\u00e9coration africaine contemporaine. Espace ouvert lumineux, parfait pour cr\u00e9atifs.",
+          "location": "Nlongkak, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 30000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Terrasse",
+            "D\u00e9coration unique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800",
+            "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800"
+          ],
+          "whatsapp_number": "+237677000005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 21,
+          "created_at": "2026-02-12T11:17:16.990183+00:00"
+        },
+        {
+          "apartment_id": "apt_4152ac4ddf15",
+          "owner_id": "system",
+          "title": "Appartement Familial \u00e0 Akwa",
+          "description": "Grand appartement de 3 chambres, id\u00e9al pour famille. Proche des commerces et restaurants.",
+          "location": "Akwa, Boulevard de la Libert\u00e9",
+          "city": "Douala",
+          "price_per_night": 45000.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Lave-linge",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+            "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800"
+          ],
+          "whatsapp_number": "+237691000004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T11:17:16.990177+00:00"
+        },
+        {
+          "apartment_id": "apt_c83c20067100",
+          "owner_id": "system",
+          "title": "Studio Cosy au Bastos",
+          "description": "Studio enti\u00e8rement \u00e9quip\u00e9 dans le quartier diplomatique. S\u00e9curit\u00e9 24h, gardien, eau chaude.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 25000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "S\u00e9curit\u00e9 24h",
+            "Eau chaude"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+          ],
+          "whatsapp_number": "+237670000002",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 18,
+          "created_at": "2026-02-12T11:17:16.990161+00:00"
+        },
+        {
+          "apartment_id": "apt_cbdc2f9e6f1b",
+          "owner_id": "system",
+          "title": "Bungalow \u00e0 Limbe",
+          "description": "Charmant bungalow avec vue sur le Mont Cameroun. Proche du jardin botanique et de la plage.",
+          "location": "Limbe, Mile 4",
+          "city": "Limbe",
+          "price_per_night": 40000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "Vue montagne",
+            "Jardin",
+            "WiFi",
+            "Parking",
+            "Barbecue"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+          ],
+          "whatsapp_number": "+237699000006",
+          "is_available": true,
+          "rating": 4.4,
+          "reviews_count": 12,
+          "created_at": "2026-02-12T11:17:16.990188+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get All Apartments",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        },
+        {
+          "apartment_id": "apt_c83c20067100",
+          "owner_id": "system",
+          "title": "Studio Cosy au Bastos",
+          "description": "Studio enti\u00e8rement \u00e9quip\u00e9 dans le quartier diplomatique. S\u00e9curit\u00e9 24h, gardien, eau chaude.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 25000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "S\u00e9curit\u00e9 24h",
+            "Eau chaude"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+          ],
+          "whatsapp_number": "+237670000002",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 18,
+          "created_at": "2026-02-12T11:17:16.990161+00:00"
+        },
+        {
+          "apartment_id": "apt_026dd9ae1ec5",
+          "owner_id": "system",
+          "title": "Villa de Luxe \u00e0 Kribi",
+          "description": "Villa en bord de mer avec piscine priv\u00e9e. Parfait pour vacances en famille ou entre amis. Personnel de maison disponible.",
+          "location": "Kribi Plage",
+          "city": "Kribi",
+          "price_per_night": 85000.0,
+          "bedrooms": 4,
+          "bathrooms": 3,
+          "amenities": [
+            "Piscine",
+            "Vue mer",
+            "WiFi",
+            "Climatisation",
+            "Personnel",
+            "Parking",
+            "Jardin"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+          ],
+          "whatsapp_number": "+237680000003",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 32,
+          "created_at": "2026-02-12T11:17:16.990172+00:00"
+        },
+        {
+          "apartment_id": "apt_4152ac4ddf15",
+          "owner_id": "system",
+          "title": "Appartement Familial \u00e0 Akwa",
+          "description": "Grand appartement de 3 chambres, id\u00e9al pour famille. Proche des commerces et restaurants.",
+          "location": "Akwa, Boulevard de la Libert\u00e9",
+          "city": "Douala",
+          "price_per_night": 45000.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Lave-linge",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+            "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800"
+          ],
+          "whatsapp_number": "+237691000004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T11:17:16.990177+00:00"
+        },
+        {
+          "apartment_id": "apt_eac22f7e8581",
+          "owner_id": "system",
+          "title": "Loft Artistique \u00e0 Nlongkak",
+          "description": "Loft unique avec d\u00e9coration africaine contemporaine. Espace ouvert lumineux, parfait pour cr\u00e9atifs.",
+          "location": "Nlongkak, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 30000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Terrasse",
+            "D\u00e9coration unique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800",
+            "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800"
+          ],
+          "whatsapp_number": "+237677000005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 21,
+          "created_at": "2026-02-12T11:17:16.990183+00:00"
+        },
+        {
+          "apartment_id": "apt_cbdc2f9e6f1b",
+          "owner_id": "system",
+          "title": "Bungalow \u00e0 Limbe",
+          "description": "Charmant bungalow avec vue sur le Mont Cameroun. Proche du jardin botanique et de la plage.",
+          "location": "Limbe, Mile 4",
+          "city": "Limbe",
+          "price_per_night": 40000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "Vue montagne",
+            "Jardin",
+            "WiFi",
+            "Parking",
+            "Barbecue"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+          ],
+          "whatsapp_number": "+237699000006",
+          "is_available": true,
+          "rating": 4.4,
+          "reviews_count": 12,
+          "created_at": "2026-02-12T11:17:16.990188+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Apartments - City Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        },
+        {
+          "apartment_id": "apt_4152ac4ddf15",
+          "owner_id": "system",
+          "title": "Appartement Familial \u00e0 Akwa",
+          "description": "Grand appartement de 3 chambres, id\u00e9al pour famille. Proche des commerces et restaurants.",
+          "location": "Akwa, Boulevard de la Libert\u00e9",
+          "city": "Douala",
+          "price_per_night": 45000.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Lave-linge",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+            "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800"
+          ],
+          "whatsapp_number": "+237691000004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T11:17:16.990177+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Apartments - Price Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        },
+        {
+          "apartment_id": "apt_c83c20067100",
+          "owner_id": "system",
+          "title": "Studio Cosy au Bastos",
+          "description": "Studio enti\u00e8rement \u00e9quip\u00e9 dans le quartier diplomatique. S\u00e9curit\u00e9 24h, gardien, eau chaude.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 25000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "S\u00e9curit\u00e9 24h",
+            "Eau chaude"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+          ],
+          "whatsapp_number": "+237670000002",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 18,
+          "created_at": "2026-02-12T11:17:16.990161+00:00"
+        },
+        {
+          "apartment_id": "apt_4152ac4ddf15",
+          "owner_id": "system",
+          "title": "Appartement Familial \u00e0 Akwa",
+          "description": "Grand appartement de 3 chambres, id\u00e9al pour famille. Proche des commerces et restaurants.",
+          "location": "Akwa, Boulevard de la Libert\u00e9",
+          "city": "Douala",
+          "price_per_night": 45000.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Lave-linge",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+            "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800"
+          ],
+          "whatsapp_number": "+237691000004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T11:17:16.990177+00:00"
+        },
+        {
+          "apartment_id": "apt_eac22f7e8581",
+          "owner_id": "system",
+          "title": "Loft Artistique \u00e0 Nlongkak",
+          "description": "Loft unique avec d\u00e9coration africaine contemporaine. Espace ouvert lumineux, parfait pour cr\u00e9atifs.",
+          "location": "Nlongkak, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_night": 30000.0,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Terrasse",
+            "D\u00e9coration unique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800",
+            "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800"
+          ],
+          "whatsapp_number": "+237677000005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 21,
+          "created_at": "2026-02-12T11:17:16.990183+00:00"
+        },
+        {
+          "apartment_id": "apt_cbdc2f9e6f1b",
+          "owner_id": "system",
+          "title": "Bungalow \u00e0 Limbe",
+          "description": "Charmant bungalow avec vue sur le Mont Cameroun. Proche du jardin botanique et de la plage.",
+          "location": "Limbe, Mile 4",
+          "city": "Limbe",
+          "price_per_night": 40000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "Vue montagne",
+            "Jardin",
+            "WiFi",
+            "Parking",
+            "Barbecue"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+          ],
+          "whatsapp_number": "+237699000006",
+          "is_available": true,
+          "rating": 4.4,
+          "reviews_count": 12,
+          "created_at": "2026-02-12T11:17:16.990188+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Apartments - Bedrooms Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        },
+        {
+          "apartment_id": "apt_026dd9ae1ec5",
+          "owner_id": "system",
+          "title": "Villa de Luxe \u00e0 Kribi",
+          "description": "Villa en bord de mer avec piscine priv\u00e9e. Parfait pour vacances en famille ou entre amis. Personnel de maison disponible.",
+          "location": "Kribi Plage",
+          "city": "Kribi",
+          "price_per_night": 85000.0,
+          "bedrooms": 4,
+          "bathrooms": 3,
+          "amenities": [
+            "Piscine",
+            "Vue mer",
+            "WiFi",
+            "Climatisation",
+            "Personnel",
+            "Parking",
+            "Jardin"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+          ],
+          "whatsapp_number": "+237680000003",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 32,
+          "created_at": "2026-02-12T11:17:16.990172+00:00"
+        },
+        {
+          "apartment_id": "apt_4152ac4ddf15",
+          "owner_id": "system",
+          "title": "Appartement Familial \u00e0 Akwa",
+          "description": "Grand appartement de 3 chambres, id\u00e9al pour famille. Proche des commerces et restaurants.",
+          "location": "Akwa, Boulevard de la Libert\u00e9",
+          "city": "Douala",
+          "price_per_night": 45000.0,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Lave-linge",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+            "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800"
+          ],
+          "whatsapp_number": "+237691000004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T11:17:16.990177+00:00"
+        },
+        {
+          "apartment_id": "apt_cbdc2f9e6f1b",
+          "owner_id": "system",
+          "title": "Bungalow \u00e0 Limbe",
+          "description": "Charmant bungalow avec vue sur le Mont Cameroun. Proche du jardin botanique et de la plage.",
+          "location": "Limbe, Mile 4",
+          "city": "Limbe",
+          "price_per_night": 40000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "Vue montagne",
+            "Jardin",
+            "WiFi",
+            "Parking",
+            "Barbecue"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+          ],
+          "whatsapp_number": "+237699000006",
+          "is_available": true,
+          "rating": 4.4,
+          "reviews_count": 12,
+          "created_at": "2026-02-12T11:17:16.990188+00:00"
+        }
+      ]
+    },
+    {
+      "test": "User Registration",
+      "success": false,
+      "message": "Status: 422 (Expected: 200)",
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email.",
+            "input": "test_user_20260212_111849@apartcam.test",
+            "ctx": {
+              "reason": "The part after the @-sign is a special-use or reserved name that cannot be used with email."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test": "User Login (Generic)",
+      "success": true,
+      "message": "Status: 401",
+      "response": {
+        "detail": "Invalid credentials"
+      }
+    },
+    {
+      "test": "Get User Profile",
+      "success": false,
+      "message": "No token available - skipped",
+      "response": null
+    },
+    {
+      "test": "Create Apartment",
+      "success": false,
+      "message": "No token available - skipped",
+      "response": null
+    },
+    {
+      "test": "Get Apartments for ID Test",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "apartment_id": "apt_d162fb942119",
+          "owner_id": "system",
+          "title": "Appartement Moderne \u00e0 Bonapriso",
+          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+          "city": "Douala",
+          "price_per_night": 35000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking",
+            "TV",
+            "Cuisine \u00e9quip\u00e9e"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 24,
+          "created_at": "2026-02-12T11:17:16.990142+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Specific Apartment",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "apartment_id": "apt_d162fb942119",
+        "owner_id": "system",
+        "title": "Appartement Moderne \u00e0 Bonapriso",
+        "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
+        "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+        "city": "Douala",
+        "price_per_night": 35000.0,
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "amenities": [
+          "WiFi",
+          "Climatisation",
+          "Parking",
+          "TV",
+          "Cuisine \u00e9quip\u00e9e"
+        ],
+        "images": [
+          "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
+          "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+        ],
+        "whatsapp_number": "+237690000001",
+        "is_available": true,
+        "rating": 4.8,
+        "reviews_count": 24,
+        "created_at": "2026-02-12T11:17:16.990142+00:00"
+      }
+    },
+    {
+      "test": "Get Apartment Availability",
+      "success": false,
+      "message": "No test apartment ID available",
+      "response": null
+    },
+    {
+      "test": "Get My Apartments",
+      "success": false,
+      "message": "No token available - skipped",
+      "response": null
+    },
+    {
+      "test": "Create Booking",
+      "success": false,
+      "message": "No token available - skipped",
+      "response": null
+    },
+    {
+      "test": "Get My Bookings",
+      "success": false,
+      "message": "No token available - skipped",
+      "response": null
+    },
+    {
+      "test": "Payment Initiation",
+      "success": false,
+      "message": "No token or booking available - skipped",
+      "response": null
+    }
+  ]
+}
