@@ -5,19 +5,21 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { RadioGroup, RadioGroupItem } from "../components/ui/radio-group";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Mail, Lock, User, Phone, Building, UserCheck } from "lucide-react";
+import { Loader2, Mail, Lock, User, Phone, Building, UserCheck, MessageCircle } from "lucide-react";
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { register, loginWithGoogle } = useAuth();
   
+  const [authMethod, setAuthMethod] = useState("whatsapp"); // 'email' or 'whatsapp'
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
+    whatsapp: "",
     password: "",
     confirmPassword: "",
     role: searchParams.get("owner") === "true" ? "owner" : "client"
@@ -42,13 +44,24 @@ export const RegisterPage = () => {
       return;
     }
 
+    if (authMethod === "email" && !formData.email) {
+      toast.error("Veuillez entrer votre email");
+      return;
+    }
+
+    if (authMethod === "whatsapp" && !formData.whatsapp) {
+      toast.error("Veuillez entrer votre numéro WhatsApp");
+      return;
+    }
+
     setLoading(true);
 
     try {
       await register({
         name: formData.name,
-        email: formData.email,
-        phone: formData.phone || null,
+        email: authMethod === "email" ? formData.email : null,
+        whatsapp: authMethod === "whatsapp" ? formData.whatsapp : null,
+        phone: authMethod === "whatsapp" ? formData.whatsapp : null,
         password: formData.password,
         role: formData.role
       });
@@ -79,7 +92,7 @@ export const RegisterPage = () => {
             <Button
               type="button"
               variant="outline"
-              className="w-full h-12 rounded-full mb-6"
+              className="w-full h-12 rounded-full mb-4"
               onClick={loginWithGoogle}
               data-testid="google-register-btn"
             >
@@ -92,7 +105,7 @@ export const RegisterPage = () => {
               Continuer avec Google
             </Button>
 
-            <div className="relative mb-6">
+            <div className="relative mb-4">
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t border-stone-200" />
               </div>
@@ -100,6 +113,20 @@ export const RegisterPage = () => {
                 <span className="bg-white px-2 text-stone-500">ou</span>
               </div>
             </div>
+
+            {/* Auth Method Tabs */}
+            <Tabs value={authMethod} onValueChange={setAuthMethod} className="mb-6">
+              <TabsList className="grid grid-cols-2 w-full">
+                <TabsTrigger value="whatsapp" className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </TabsTrigger>
+                <TabsTrigger value="email" className="flex items-center gap-2">
+                  <Mail className="w-4 h-4" />
+                  Email
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
 
             {/* Role Selection */}
             <div className="mb-6">
@@ -113,22 +140,20 @@ export const RegisterPage = () => {
                   <RadioGroupItem value="client" id="client" className="peer sr-only" />
                   <Label
                     htmlFor="client"
-                    className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#1A4D2E] peer-data-[state=checked]:bg-[#1A4D2E]/5 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#1A4D2E] peer-data-[state=checked]:bg-[#1A4D2E]/5 transition-all"
                   >
-                    <UserCheck className="w-6 h-6 text-[#1A4D2E]" />
-                    <span className="font-medium">Client</span>
-                    <span className="text-xs text-stone-500 text-center">Je veux réserver</span>
+                    <UserCheck className="w-5 h-5 text-[#1A4D2E]" />
+                    <span className="font-medium text-sm">Client</span>
                   </Label>
                 </div>
                 <div>
                   <RadioGroupItem value="owner" id="owner" className="peer sr-only" />
                   <Label
                     htmlFor="owner"
-                    className="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#D97757] peer-data-[state=checked]:bg-[#D97757]/5 transition-all"
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#D97757] peer-data-[state=checked]:bg-[#D97757]/5 transition-all"
                   >
-                    <Building className="w-6 h-6 text-[#D97757]" />
-                    <span className="font-medium">Propriétaire</span>
-                    <span className="text-xs text-stone-500 text-center">Je veux publier</span>
+                    <Building className="w-5 h-5 text-[#D97757]" />
+                    <span className="font-medium text-sm">Propriétaire</span>
                   </Label>
                 </div>
               </RadioGroup>
@@ -154,40 +179,44 @@ export const RegisterPage = () => {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="votre@email.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="pl-12 h-12 rounded-xl"
-                    required
-                    data-testid="register-email-input"
-                  />
+              {authMethod === "whatsapp" ? (
+                <div className="space-y-2">
+                  <Label htmlFor="whatsapp">Numéro WhatsApp</Label>
+                  <div className="relative">
+                    <MessageCircle className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#25D366]" />
+                    <Input
+                      id="whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      placeholder="+237 6XX XXX XXX"
+                      value={formData.whatsapp}
+                      onChange={handleChange}
+                      className="pl-12 h-12 rounded-xl border-[#25D366]/30 focus:border-[#25D366]"
+                      required
+                      data-testid="register-whatsapp-input"
+                    />
+                  </div>
+                  <p className="text-xs text-stone-500">Vous pourrez vous connecter avec ce numéro</p>
                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="phone">Téléphone (optionnel)</Label>
-                <div className="relative">
-                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+237 6XX XXX XXX"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="pl-12 h-12 rounded-xl"
-                    data-testid="register-phone-input"
-                  />
+              ) : (
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="votre@email.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="pl-12 h-12 rounded-xl"
+                      required
+                      data-testid="register-email-input"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="space-y-2">
                 <Label htmlFor="password">Mot de passe</Label>
@@ -227,7 +256,11 @@ export const RegisterPage = () => {
 
               <Button
                 type="submit"
-                className="w-full h-12 rounded-full bg-[#1A4D2E] hover:bg-[#1A4D2E]/90 btn-press"
+                className={`w-full h-12 rounded-full btn-press ${
+                  authMethod === "whatsapp" 
+                    ? "bg-[#25D366] hover:bg-[#25D366]/90" 
+                    : "bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
+                }`}
                 disabled={loading}
                 data-testid="register-submit-btn"
               >
@@ -237,7 +270,10 @@ export const RegisterPage = () => {
                     Création...
                   </>
                 ) : (
-                  "Créer mon compte"
+                  <>
+                    {authMethod === "whatsapp" && <MessageCircle className="mr-2 h-4 w-4" />}
+                    Créer mon compte
+                  </>
                 )}
               </Button>
             </form>
