@@ -1,0 +1,143 @@
+{
+  "identity": {
+    "name": "E1 - The Anti-AI Designer",
+    "tone": "Warm, Trustworthy, Modern African, Minimalist",
+    "mission": "Create a booking platform that feels like a 'Welcome Home' rather than a transaction. Use warm earth tones and clean lines to build trust."
+  },
+  "typography": {
+    "fonts": [
+      {
+        "family": "Outfit",
+        "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap",
+        "usage": "Headings, Hero Text, Price Tags",
+        "weights": ["400", "600", "700"]
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+        "usage": "Body text, UI elements, Labels",
+        "weights": ["400", "500", "600"]
+      }
+    ],
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight leading-[1.1]",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl font-medium tracking-normal",
+      "body": "text-base md:text-lg leading-relaxed text-muted-foreground",
+      "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground/80"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "label": "Forest Green",
+        "hex": "#1A4D2E",
+        "tailwind": "bg-[#1A4D2E] text-white hover:bg-[#1A4D2E]/90"
+      },
+      "secondary": {
+        "label": "Terracotta (Accent)",
+        "hex": "#D97757",
+        "tailwind": "bg-[#D97757] text-white"
+      },
+      "background": {
+        "light": "#F9F8F6",
+        "dark": "#0F0F0F",
+        "paper": "#FFFFFF"
+      },
+      "surface": {
+        "light": "bg-white border-stone-200",
+        "dark": "bg-stone-900 border-stone-800"
+      },
+      "text": {
+        "primary": "text-stone-900",
+        "secondary": "text-stone-500",
+        "accent": "text-[#D97757]"
+      }
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-b from-[#1A4D2E]/5 to-transparent",
+      "card_hover": "hover:bg-gradient-to-br hover:from-white hover:to-stone-50"
+    }
+  },
+  "layout_strategy": {
+    "container": "max-w-7xl mx-auto px-4 md:px-8",
+    "spacing": "p-6 md:p-12 gap-6 md:gap-12",
+    "grid": {
+      "listings": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "hero": "grid grid-cols-1 lg:grid-cols-12 gap-12 items-center",
+      "features": "grid grid-cols-1 md:grid-cols-3 gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full px-8 py-6 text-base font-semibold shadow-lg shadow-[#1A4D2E]/20 transition-transform active:scale-95",
+      "secondary": "rounded-full px-8 py-6 bg-stone-100 text-stone-900 hover:bg-stone-200",
+      "outline": "rounded-full border-2 border-stone-200 bg-transparent hover:border-stone-900"
+    },
+    "cards": {
+      "listing": "group relative overflow-hidden rounded-2xl bg-white border border-stone-100 shadow-sm hover:shadow-xl transition-all duration-300",
+      "feature": "p-8 rounded-3xl bg-stone-50 border border-stone-100 hover:bg-white hover:shadow-md transition-colors"
+    },
+    "inputs": {
+      "search": "h-14 rounded-full border-stone-200 bg-white shadow-sm focus:ring-2 focus:ring-[#1A4D2E]/20 text-lg px-6"
+    }
+  },
+  "visual_enhancers": {
+    "radius": "rounded-2xl md:rounded-3xl",
+    "shadows": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+    "texture": "bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]",
+    "animation": {
+      "hover": "transition-all duration-300 ease-out hover:-translate-y-1",
+      "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-700"
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "category": "Hero",
+        "url": "https://images.unsplash.com/photo-1600494448644-50b41080adbd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBicmlnaHQlMjBsaXZpbmclMjByb29tJTIwaW50ZXJpb3IlMjBkZXNpZ24lMjBiZWlnZSUyMHNvZmF8ZW58MHx8fHwxNzcwODk0NDAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Bright modern living room with beige sofa, conveys warmth and space."
+      },
+      {
+        "category": "Apartment Interior",
+        "url": "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBiZWRyb29tJTIwaW50ZXJpb3IlMjBkZXNpZ24lMjBuZXV0cmFsJTIwd2FybSUyMHRvbmVzfGVufDB8fHx8MTc3MDg5NDM4OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Cozy bedroom, neutral tones."
+      },
+      {
+        "category": "Happy Users",
+        "url": "https://images.unsplash.com/photo-1758523669372-f3676b3c2497?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGFmcmljYW4lMjBjb3VwbGUlMjB1c2luZyUyMHBob25lJTIwaW4lMjBtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzcwODk0MzkwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Couple taking selfie in apartment, shows joy and connection."
+      },
+      {
+        "category": "Pattern Overlay",
+        "url": "https://images.unsplash.com/photo-1762111908691-d949338d3242?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwYWZyaWNhbiUyMGdlb21ldHJpYyUyMHBhdHRlcm4lMjB0ZXh0dXJlfGVufDB8fHx8MTc3MDg5NDM5MXww&ixlib=rb-4.1.0&q=85",
+        "description": "Geometric textile pattern for subtle backgrounds."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5px; class: text-[#1A4D2E]"
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": "Do not build a generic Booking.com clone. Build a 'Boutique Hotel' feel but for apartments. Use the 'Forest Green' (#1A4D2E) as the primary brand color to evoke nature/calm, and 'Terracotta' (#D97757) for high-priority actions like 'Book Now' or 'Pay'.",
+    "layout": "Avoid standard Bootstrap grids. Use the 'Bento' grid style for the featured apartments section. Use generous padding (p-12) between sections.",
+    "components": "Use Shadcn components for complex interactions (Calendars, Dialogs) but strip their default styling. Apply rounded-full borders to buttons and inputs for a friendlier, modern mobile-app feel.",
+    "forms": "For the booking form, use a multi-step wizard rather than a long list of inputs. It increases conversion.",
+    "payment": "Highlight 'Orange Money' and 'PayPal' integration visually in the booking flow with distinct card styles.",
+    "theme": "Default to Light Mode (Warm Stone). Dark Mode should be 'Luxury Night' (Deep Charcoal, not pure black)."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Avoid this.",
+    "Dark colors look good when used independently without gradients.",
+    "Don't make generic centered layouts. Create depth through layered design elements.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for sticky headers.",
+    "MUST NOT apply universal transition (transition: all).",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Prioritize using pre-existing components from src/components/ui.",
+    "Components MUST use named exports.",
+    "Use 'sonner' for toasts.",
+    "All interactive elements MUST include data-testid."
+  ]
+}
