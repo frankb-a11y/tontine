@@ -474,10 +474,10 @@ class ApartCamAPITester:
             "Get My Apartments", "GET", "my-apartments", 200
         )[0]
 
-    def test_create_booking(self):
-        """Test creating a booking"""
+    def test_create_apartment_booking(self):
+        """Test creating an apartment booking"""
         if not self.token:
-            self.log_test("Create Booking", False, "No token available - skipped")
+            self.log_test("Create Apartment Booking", False, "No token available - skipped")
             return False
             
         # Get an apartment first
@@ -486,17 +486,18 @@ class ApartCamAPITester:
         )
         
         if not success or not apartments:
-            self.log_test("Create Booking", False, "No apartments available for booking")
+            self.log_test("Create Apartment Booking", False, "No apartments available for booking")
             return False
             
         apartment_id = apartments[0].get('apartment_id')
         
         # Create booking data
-        check_in = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%d")
-        check_out = (datetime.now() + timedelta(days=10)).strftime("%Y-%m-%d")
+        check_in = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%dT10:00:00")
+        check_out = (datetime.now() + timedelta(days=10)).strftime("%Y-%m-%dT10:00:00")
         
         booking_data = {
-            "apartment_id": apartment_id,
+            "item_type": "apartment",
+            "item_id": apartment_id,
             "check_in": check_in,
             "check_out": check_out,
             "guests": 2,
@@ -504,7 +505,7 @@ class ApartCamAPITester:
         }
         
         success, response = self.run_test(
-            "Create Booking", "POST", "bookings", 200, booking_data
+            "Create Apartment Booking", "POST", "bookings", 200, booking_data
         )
         
         if success and 'booking_id' in response:
