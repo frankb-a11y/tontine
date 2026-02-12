@@ -128,12 +128,12 @@ export const ApartmentsPage = () => {
       {/* Bedrooms */}
       <div>
         <label className="text-sm font-medium text-stone-700 mb-2 block">Chambres minimum</label>
-        <Select value={filters.bedrooms} onValueChange={(v) => handleFilterChange("bedrooms", v)}>
+        <Select value={filters.bedrooms || "all"} onValueChange={(v) => handleFilterChange("bedrooms", v === "all" ? "" : v)}>
           <SelectTrigger className="w-full" data-testid="filter-bedrooms">
             <SelectValue placeholder="Nombre de chambres" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">Tous</SelectItem>
+            <SelectItem value="all">Tous</SelectItem>
             {[1, 2, 3, 4, 5].map(num => (
               <SelectItem key={num} value={num.toString()}>
                 {num}+ {num === 1 ? "chambre" : "chambres"}
