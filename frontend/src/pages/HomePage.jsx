@@ -114,6 +114,16 @@ export const HomePage = () => {
                   </Button>
                 </Link>
               </div>
+              
+              {/* WhatsApp Booking CTA */}
+              <div className="mt-6 animate-fade-in-up animation-delay-400">
+                <Link to="/whatsapp-booking">
+                  <Button size="lg" className="rounded-full px-8 bg-[#25D366] hover:bg-[#25D366]/90 btn-press w-full sm:w-auto">
+                    <MessageCircle className="w-5 h-5 mr-2" />
+                    Réserver via WhatsApp
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             <div className="lg:col-span-6 relative animate-fade-in-up animation-delay-400">
