@@ -1,34 +1,77 @@
+/* ApartCam App Styles */
+
+.App {
+  min-height: 100vh;
+}
+
+/* Override defaults */
 .App-logo {
-    height: 40vmin;
-    pointer-events: none;
+  height: 40vmin;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Listing card animations */
+.listing-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
-.App-link {
-    color: #61dafb;
+/* Search bar styling */
+.search-bar-hero {
+  background: white;
+  border-radius: 100px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Payment method cards */
+.payment-card {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.payment-card.selected {
+  border-color: var(--forest-green);
+  background-color: rgba(26, 77, 46, 0.05);
+}
+
+/* Calendar custom styles */
+.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #1A4D2E;
+  --rdp-background-color: #1A4D2E;
+  margin: 0;
+}
+
+.rdp-day_selected:not([disabled]) {
+  background-color: #1A4D2E;
+}
+
+.rdp-day_selected:hover:not([disabled]) {
+  background-color: #1A4D2E;
+  opacity: 0.9;
+}
+
+/* Toast customization */
+[data-sonner-toast] {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .search-bar-hero {
+    border-radius: 16px;
+  }
+}
+
+/* Hide scrollbar for carousels */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
