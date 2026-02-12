@@ -216,6 +216,11 @@ class PaymentInitiate(BaseModel):
     payment_method: str
     phone_number: Optional[str] = None
 
+class PaymentProofUpload(BaseModel):
+    payment_id: str
+    proof_screenshot: str  # Base64 encoded screenshot
+    transaction_id: Optional[str] = None  # Optional transaction ID from mobile money
+
 # ============ AUTH HELPERS ============
 
 def hash_password(password: str) -> str:
@@ -999,48 +1004,87 @@ async def initiate_payment(payment: PaymentInitiate, user: dict = Depends(get_cu
         raise HTTPException(status_code=404, detail="Booking not found")
     if booking["user_id"] != user["user_id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    
+
     payment_id = f"pay_{uuid.uuid4().hex[:12]}"
-    
-    if payment.payment_method == "orange_money":
+
+    # Get owner's phone number for mobile money P2P transfers
+    owner = await db.users.find_one({"user_id": booking.get("owner_id")}, {"_id": 0})
+    owner_phone = owner.get("phone") or owner.get("whatsapp") if owner else None
+
+    # Get item details for the owner's whatsapp number (fallback)
+    if not owner_phone:
+        if booking["item_type"] == "apartment":
+            item = await db.apartments.find_one({"apartment_id": booking["item_id"]}, {"_id": 0})
+        else:
+            item = await db.cars.find_one({"car_id": booking["item_id"]}, {"_id": 0})
+        owner_phone = item.get("whatsapp_number") if item else None
+
+    if payment.payment_method in ("orange_money", "mtn_momo"):
+        reference = f"APTCAM-{payment_id[-8:].upper()}"
         payment_doc = {
             "payment_id": payment_id,
             "booking_id": payment.booking_id,
             "user_id": user["user_id"],
+            "owner_id": booking.get("owner_id"),
             "amount": booking["total_price"],
             "currency": "XAF",
-            "method": "orange_money",
+            "method": payment.payment_method,
             "phone_number": payment.phone_number,
+            "owner_phone": owner_phone,
             "status": "pending",
-            "reference": f"APTCAM-{payment_id[-8:].upper()}",
+            "reference": reference,
+            "proof_screenshot": None,
+            "transaction_id": None,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.payments.insert_one(payment_doc)
-        
+
+        if payment.payment_method == "orange_money":
+            instructions = (
+                f"1. Composez *126# sur votre téléphone Orange\n"
+                f"2. Sélectionnez 'Transfert d'argent'\n"
+                f"3. Entrez le numéro: {owner_phone}\n"
+                f"4. Entrez le montant: {int(booking['total_price'])} XAF\n"
+                f"5. Confirmez avec votre code PIN\n"
+                f"6. Revenez ici et uploadez la capture d'écran de confirmation"
+            )
+        else:  # mtn_momo
+            instructions = (
+                f"1. Composez *126# sur votre téléphone MTN\n"
+                f"2. Sélectionnez 'Transfert d'argent' (option 1)\n"
+                f"3. Entrez le numéro: {owner_phone}\n"
+                f"4. Entrez le montant: {int(booking['total_price'])} XAF\n"
+                f"5. Confirmez avec votre code PIN\n"
+                f"6. Revenez ici et uploadez la capture d'écran de confirmation"
+            )
+
         return {
             "payment_id": payment_id,
-            "method": "orange_money",
-            "reference": payment_doc["reference"],
+            "method": payment.payment_method,
+            "reference": reference,
             "amount": booking["total_price"],
             "currency": "XAF",
-            "instructions": f"Composez *126# puis sélectionnez 'Paiement marchand'. Entrez le code: {payment_doc['reference']} et le montant: {int(booking['total_price'])} XAF"
+            "owner_phone": owner_phone,
+            "instructions": instructions
         }
-    
+
     elif payment.payment_method == "paypal":
         payment_doc = {
             "payment_id": payment_id,
             "booking_id": payment.booking_id,
             "user_id": user["user_id"],
+            "owner_id": booking.get("owner_id"),
             "amount": booking["total_price"],
             "currency": "XAF",
             "method": "paypal",
             "status": "pending",
+            "proof_screenshot": None,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.payments.insert_one(payment_doc)
-        
+
         usd_amount = round(booking["total_price"] / 600, 2)
-        
+
         return {
             "payment_id": payment_id,
             "method": "paypal",
@@ -1048,42 +1092,42 @@ async def initiate_payment(payment: PaymentInitiate, user: dict = Depends(get_cu
             "amount_usd": usd_amount,
             "booking_id": payment.booking_id
         }
-    
+
     raise HTTPException(status_code=400, detail="Invalid payment method")
 
 @api_router.post("/payments/confirm")
 async def confirm_payment(request: Request, user: dict = Depends(get_current_user)):
+    """Confirm PayPal payment (auto-confirm) or legacy confirm."""
     body = await request.json()
     payment_id = body.get("payment_id")
     paypal_order_id = body.get("paypal_order_id")
-    
+
     payment = await db.payments.find_one({"payment_id": payment_id}, {"_id": 0})
     if not payment:
         raise HTTPException(status_code=404, detail="Payment not found")
     if payment["user_id"] != user["user_id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    
+
     await db.payments.update_one(
         {"payment_id": payment_id},
         {"$set": {"status": "completed", "paypal_order_id": paypal_order_id}}
     )
-    
+
     await db.bookings.update_one(
         {"booking_id": payment["booking_id"]},
         {"$set": {"payment_status": "paid", "status": "confirmed"}}
     )
-    
+
     booking = await db.bookings.find_one({"booking_id": payment["booking_id"]}, {"_id": 0})
     check_in = datetime.fromisoformat(booking["check_in"])
     check_out = datetime.fromisoformat(booking["check_out"])
-    
+
     dates_to_block = []
     current = check_in
     while current < check_out:
         dates_to_block.append(current.strftime("%Y-%m-%d"))
         current += timedelta(days=1)
-    
-    # Block dates based on item type
+
     if booking["item_type"] == "apartment":
         await db.apartments.update_one(
             {"apartment_id": booking["item_id"]},
@@ -1094,8 +1138,158 @@ async def confirm_payment(request: Request, user: dict = Depends(get_current_use
             {"car_id": booking["item_id"]},
             {"$addToSet": {"unavailable_dates": {"$each": dates_to_block}}}
         )
-    
+
     return {"message": "Payment confirmed", "status": "completed"}
+
+
+@api_router.post("/payments/upload-proof")
+async def upload_payment_proof(proof: PaymentProofUpload, user: dict = Depends(get_current_user)):
+    """Client uploads a screenshot as proof of mobile money payment."""
+    payment = await db.payments.find_one({"payment_id": proof.payment_id}, {"_id": 0})
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+    if payment["user_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+    if payment["status"] not in ("pending",):
+        raise HTTPException(status_code=400, detail="Payment already processed")
+
+    await db.payments.update_one(
+        {"payment_id": proof.payment_id},
+        {"$set": {
+            "status": "proof_submitted",
+            "proof_screenshot": proof.proof_screenshot,
+            "transaction_id": proof.transaction_id,
+            "proof_submitted_at": datetime.now(timezone.utc).isoformat()
+        }}
+    )
+
+    await db.bookings.update_one(
+        {"booking_id": payment["booking_id"]},
+        {"$set": {"payment_status": "proof_submitted"}}
+    )
+
+    return {"message": "Preuve de paiement envoyée. En attente de confirmation du propriétaire.", "status": "proof_submitted"}
+
+
+@api_router.post("/payments/{payment_id}/owner-confirm")
+async def owner_confirm_payment(payment_id: str, user: dict = Depends(get_current_user)):
+    """Owner confirms they received the mobile money payment."""
+    payment = await db.payments.find_one({"payment_id": payment_id}, {"_id": 0})
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+
+    booking = await db.bookings.find_one({"booking_id": payment["booking_id"]}, {"_id": 0})
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+
+    if booking.get("owner_id") != user["user_id"] and user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    if payment["status"] != "proof_submitted":
+        raise HTTPException(status_code=400, detail="No proof submitted for this payment")
+
+    await db.payments.update_one(
+        {"payment_id": payment_id},
+        {"$set": {
+            "status": "completed",
+            "confirmed_by": user["user_id"],
+            "confirmed_at": datetime.now(timezone.utc).isoformat()
+        }}
+    )
+
+    await db.bookings.update_one(
+        {"booking_id": payment["booking_id"]},
+        {"$set": {"payment_status": "paid", "status": "confirmed"}}
+    )
+
+    # Block dates
+    check_in = datetime.fromisoformat(booking["check_in"])
+    check_out = datetime.fromisoformat(booking["check_out"])
+    dates_to_block = []
+    current = check_in
+    while current < check_out:
+        dates_to_block.append(current.strftime("%Y-%m-%d"))
+        current += timedelta(days=1)
+
+    if booking["item_type"] == "apartment":
+        await db.apartments.update_one(
+            {"apartment_id": booking["item_id"]},
+            {"$addToSet": {"unavailable_dates": {"$each": dates_to_block}}}
+        )
+    else:
+        await db.cars.update_one(
+            {"car_id": booking["item_id"]},
+            {"$addToSet": {"unavailable_dates": {"$each": dates_to_block}}}
+        )
+
+    return {"message": "Paiement confirmé. Réservation validée.", "status": "completed"}
+
+
+@api_router.post("/payments/{payment_id}/owner-reject")
+async def owner_reject_payment(payment_id: str, request: Request, user: dict = Depends(get_current_user)):
+    """Owner rejects a payment proof (not received or invalid)."""
+    body = await request.json()
+    reason = body.get("reason", "Paiement non reçu")
+
+    payment = await db.payments.find_one({"payment_id": payment_id}, {"_id": 0})
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+
+    booking = await db.bookings.find_one({"booking_id": payment["booking_id"]}, {"_id": 0})
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+
+    if booking.get("owner_id") != user["user_id"] and user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    await db.payments.update_one(
+        {"payment_id": payment_id},
+        {"$set": {
+            "status": "rejected",
+            "rejection_reason": reason,
+            "rejected_by": user["user_id"],
+            "rejected_at": datetime.now(timezone.utc).isoformat()
+        }}
+    )
+
+    await db.bookings.update_one(
+        {"booking_id": payment["booking_id"]},
+        {"$set": {"payment_status": "rejected"}}
+    )
+
+    return {"message": "Paiement rejeté.", "status": "rejected"}
+
+
+@api_router.get("/owner/pending-payments")
+async def get_owner_pending_payments(user: dict = Depends(get_current_user)):
+    """Get all payments awaiting owner confirmation."""
+    if user.get("role") not in ("owner", "admin"):
+        raise HTTPException(status_code=403, detail="Owner access required")
+
+    payments = await db.payments.find(
+        {"owner_id": user["user_id"], "status": "proof_submitted"},
+        {"_id": 0, "proof_screenshot": 0}  # Exclude heavy screenshot data from list
+    ).to_list(100)
+
+    return payments
+
+
+@api_router.get("/payments/{payment_id}/proof")
+async def get_payment_proof(payment_id: str, user: dict = Depends(get_current_user)):
+    """Get payment proof details including screenshot."""
+    payment = await db.payments.find_one({"payment_id": payment_id}, {"_id": 0})
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+
+    booking = await db.bookings.find_one({"booking_id": payment["booking_id"]}, {"_id": 0})
+
+    # Allow access to payment owner, booking owner, or admin
+    if (payment["user_id"] != user["user_id"]
+            and booking.get("owner_id") != user["user_id"]
+            and user.get("role") != "admin"):
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    return payment
 
 # ============ CITIES ROUTES ============
 

@@ -22,13 +22,18 @@ import {
   MapPin,
   Bed,
   Bath,
-  Wifi,
   Trash2,
   Edit,
   Eye,
   Loader2,
   Upload,
-  X
+  X,
+  CheckCircle,
+  XCircle,
+  Image as ImageIcon,
+  Smartphone,
+  Clock,
+  AlertTriangle
 } from "lucide-react";
 
 export const DashboardPage = () => {
@@ -36,10 +41,15 @@ export const DashboardPage = () => {
   const navigate = useNavigate();
   const [apartments, setApartments] = useState([]);
   const [bookings, setBookings] = useState([]);
+  const [pendingPayments, setPendingPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingApartment, setEditingApartment] = useState(null);
-  
+  const [proofDialog, setProofDialog] = useState(null); // payment object to view proof
+  const [proofImage, setProofImage] = useState(null);
+  const [proofLoading, setProofLoading] = useState(false);
+  const [actionLoading, setActionLoading] = useState(null); // payment_id being acted on
+
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -66,7 +76,7 @@ export const DashboardPage = () => {
 
   const fetchData = async () => {
     try {
-      const [apartmentsRes, bookingsRes] = await Promise.all([
+      const [apartmentsRes, bookingsRes, paymentsRes] = await Promise.all([
         axios.get(`${API}/my-apartments`, {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true
@@ -74,10 +84,15 @@ export const DashboardPage = () => {
         axios.get(`${API}/owner/bookings`, {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true
+        }).catch(() => ({ data: [] })),
+        axios.get(`${API}/owner/pending-payments`, {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true
         }).catch(() => ({ data: [] }))
       ]);
       setApartments(apartmentsRes.data);
       setBookings(bookingsRes.data);
+      setPendingPayments(paymentsRes.data);
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {
@@ -134,7 +149,7 @@ export const DashboardPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.title || !formData.description || !formData.location || !formData.price_per_night || !formData.whatsapp_number) {
       toast.error("Veuillez remplir tous les champs obligatoires");
       return;
@@ -191,7 +206,7 @@ export const DashboardPage = () => {
 
   const handleDelete = async (apartmentId) => {
     if (!confirm("Êtes-vous sûr de vouloir supprimer cet appartement?")) return;
-    
+
     try {
       await axios.delete(
         `${API}/apartments/${apartmentId}`,
@@ -219,6 +234,62 @@ export const DashboardPage = () => {
       fetchData();
     } catch (error) {
       toast.error("Erreur lors de la mise à jour");
+    }
+  };
+
+  const viewPaymentProof = async (payment) => {
+    setProofDialog(payment);
+    setProofLoading(true);
+    setProofImage(null);
+    try {
+      const res = await axios.get(
+        `${API}/payments/${payment.payment_id}/proof`,
+        { headers: { Authorization: `Bearer ${token}` }, withCredentials: true }
+      );
+      setProofImage(res.data.proof_screenshot);
+    } catch (error) {
+      toast.error("Erreur lors du chargement de la preuve");
+    } finally {
+      setProofLoading(false);
+    }
+  };
+
+  const handleConfirmPayment = async (paymentId) => {
+    setActionLoading(paymentId);
+    try {
+      await axios.post(
+        `${API}/payments/${paymentId}/owner-confirm`,
+        {},
+        { headers: { Authorization: `Bearer ${token}` }, withCredentials: true }
+      );
+      toast.success("Paiement confirmé! Réservation validée.");
+      setProofDialog(null);
+      fetchData();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || "Erreur lors de la confirmation");
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleRejectPayment = async (paymentId) => {
+    const reason = prompt("Raison du rejet (optionnel):", "Paiement non reçu");
+    if (reason === null) return; // User cancelled
+
+    setActionLoading(paymentId);
+    try {
+      await axios.post(
+        `${API}/payments/${paymentId}/owner-reject`,
+        { reason: reason || "Paiement non reçu" },
+        { headers: { Authorization: `Bearer ${token}` }, withCredentials: true }
+      );
+      toast.success("Paiement rejeté");
+      setProofDialog(null);
+      fetchData();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || "Erreur lors du rejet");
+    } finally {
+      setActionLoading(null);
     }
   };
 
@@ -428,7 +499,7 @@ export const DashboardPage = () => {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card className="rounded-2xl border-stone-200">
             <CardContent className="p-6 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#1A4D2E]/10 flex items-center justify-center">
@@ -453,6 +524,17 @@ export const DashboardPage = () => {
           </Card>
           <Card className="rounded-2xl border-stone-200">
             <CardContent className="p-6 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center">
+                <Clock className="w-6 h-6 text-amber-600" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-amber-600">{pendingPayments.length}</p>
+                <p className="text-stone-500">Paiements en attente</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl border-stone-200">
+            <CardContent className="p-6 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-green-100 flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-green-600" />
               </div>
@@ -467,7 +549,7 @@ export const DashboardPage = () => {
         </div>
 
         {/* Tabs */}
-        <Tabs defaultValue="apartments" className="space-y-6">
+        <Tabs defaultValue={pendingPayments.length > 0 ? "payments" : "apartments"} className="space-y-6">
           <TabsList className="bg-white rounded-full p-1 border border-stone-200">
             <TabsTrigger value="apartments" className="rounded-full" data-testid="tab-apartments">
               Mes Appartements
@@ -475,8 +557,17 @@ export const DashboardPage = () => {
             <TabsTrigger value="bookings" className="rounded-full" data-testid="tab-bookings">
               Réservations
             </TabsTrigger>
+            <TabsTrigger value="payments" className="rounded-full relative" data-testid="tab-payments">
+              Paiements
+              {pendingPayments.length > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-amber-500 text-white text-xs rounded-full flex items-center justify-center">
+                  {pendingPayments.length}
+                </span>
+              )}
+            </TabsTrigger>
           </TabsList>
 
+          {/* Apartments Tab */}
           <TabsContent value="apartments">
             {apartments.length === 0 ? (
               <Card className="rounded-2xl border-stone-200">
@@ -551,6 +642,7 @@ export const DashboardPage = () => {
             )}
           </TabsContent>
 
+          {/* Bookings Tab */}
           <TabsContent value="bookings">
             {bookings.length === 0 ? (
               <Card className="rounded-2xl border-stone-200">
@@ -577,15 +669,24 @@ export const DashboardPage = () => {
                           <div className="text-right">
                             <p className="text-lg font-bold text-[#1A4D2E]">{formatPrice(booking.total_price)} XAF</p>
                             <div className="flex gap-2">
-                              <Badge variant={booking.payment_status === 'paid' ? 'default' : 'secondary'}>
-                                {booking.payment_status === 'paid' ? 'Payé' : 'En attente'}
+                              <Badge variant={booking.payment_status === 'paid' ? 'default' : booking.payment_status === 'proof_submitted' ? 'outline' : 'secondary'}
+                                className={
+                                  booking.payment_status === 'paid' ? '' :
+                                  booking.payment_status === 'proof_submitted' ? 'border-amber-500 text-amber-600' :
+                                  booking.payment_status === 'rejected' ? 'bg-red-100 text-red-600' : ''
+                                }
+                              >
+                                {booking.payment_status === 'paid' ? 'Payé' :
+                                 booking.payment_status === 'proof_submitted' ? 'Preuve envoyée' :
+                                 booking.payment_status === 'rejected' ? 'Rejeté' :
+                                 'En attente'}
                               </Badge>
                               <Badge variant={booking.status === 'confirmed' ? 'default' : 'secondary'}>
                                 {booking.status === 'confirmed' ? 'Confirmé' : booking.status === 'cancelled' ? 'Annulé' : 'En attente'}
                               </Badge>
                             </div>
                           </div>
-                          {booking.status === 'pending' && (
+                          {booking.status === 'pending' && booking.payment_status !== 'proof_submitted' && (
                             <div className="flex gap-2">
                               <Button
                                 size="sm"
@@ -612,8 +713,182 @@ export const DashboardPage = () => {
               </div>
             )}
           </TabsContent>
+
+          {/* Payments Tab (NEW) */}
+          <TabsContent value="payments">
+            {pendingPayments.length === 0 ? (
+              <Card className="rounded-2xl border-stone-200">
+                <CardContent className="py-12 text-center">
+                  <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-stone-900 mb-2">Aucun paiement en attente</h3>
+                  <p className="text-stone-500">Tous les paiements ont été traités</p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-4" data-testid="payments-list">
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-medium text-amber-800">Paiements en attente de votre confirmation</p>
+                    <p className="text-sm text-amber-700">
+                      Vérifiez que vous avez bien reçu le transfert Mobile Money avant de confirmer.
+                    </p>
+                  </div>
+                </div>
+
+                {pendingPayments.map(payment => (
+                  <Card key={payment.payment_id} className="rounded-2xl border-amber-200 border-2">
+                    <CardContent className="p-6">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                              payment.method === "orange_money" ? "bg-[#FF6600]" : "bg-[#FFCC00]"
+                            }`}>
+                              <Smartphone className={`w-4 h-4 ${payment.method === "mtn_momo" ? "text-stone-900" : "text-white"}`} />
+                            </div>
+                            <span className="font-medium text-stone-900">
+                              {payment.method === "orange_money" ? "Orange Money" : "MTN Mobile Money"}
+                            </span>
+                            <Badge variant="outline" className="border-amber-500 text-amber-600">
+                              En attente
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-stone-500 mb-1">
+                            Réf: <span className="font-mono">{payment.reference}</span>
+                          </p>
+                          <p className="text-sm text-stone-500">
+                            Reçu le {payment.proof_submitted_at ?
+                              format(new Date(payment.proof_submitted_at), "d MMM yyyy 'à' HH:mm", { locale: fr }) :
+                              "date inconnue"
+                            }
+                          </p>
+                          {payment.transaction_id && (
+                            <p className="text-sm text-stone-500">
+                              ID Transaction: <span className="font-mono">{payment.transaction_id}</span>
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <p className="text-xl font-bold text-stone-900">{formatPrice(payment.amount)} XAF</p>
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => viewPaymentProof(payment)}
+                              className="rounded-full"
+                            >
+                              <ImageIcon className="w-4 h-4 mr-1" />
+                              Voir preuve
+                            </Button>
+                            <Button
+                              size="sm"
+                              onClick={() => handleConfirmPayment(payment.payment_id)}
+                              className="rounded-full bg-green-600 hover:bg-green-700"
+                              disabled={actionLoading === payment.payment_id}
+                            >
+                              {actionLoading === payment.payment_id ? (
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                              ) : (
+                                <>
+                                  <CheckCircle className="w-4 h-4 mr-1" />
+                                  Confirmer
+                                </>
+                              )}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleRejectPayment(payment.payment_id)}
+                              className="rounded-full text-red-600 hover:bg-red-50"
+                              disabled={actionLoading === payment.payment_id}
+                            >
+                              <XCircle className="w-4 h-4 mr-1" />
+                              Rejeter
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
         </Tabs>
       </div>
+
+      {/* Payment Proof Dialog */}
+      <Dialog open={!!proofDialog} onOpenChange={(open) => { if (!open) { setProofDialog(null); setProofImage(null); } }}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="font-['Outfit']">Preuve de paiement</DialogTitle>
+          </DialogHeader>
+          {proofDialog && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p className="text-stone-500">Méthode</p>
+                  <p className="font-medium">{proofDialog.method === "orange_money" ? "Orange Money" : "MTN MoMo"}</p>
+                </div>
+                <div>
+                  <p className="text-stone-500">Montant</p>
+                  <p className="font-medium">{formatPrice(proofDialog.amount)} XAF</p>
+                </div>
+                <div>
+                  <p className="text-stone-500">Référence</p>
+                  <p className="font-mono font-medium">{proofDialog.reference}</p>
+                </div>
+                {proofDialog.transaction_id && (
+                  <div>
+                    <p className="text-stone-500">ID Transaction</p>
+                    <p className="font-mono font-medium">{proofDialog.transaction_id}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Screenshot */}
+              <div className="border rounded-xl overflow-hidden">
+                {proofLoading ? (
+                  <div className="h-64 flex items-center justify-center bg-stone-50">
+                    <Loader2 className="w-8 h-8 animate-spin text-stone-400" />
+                  </div>
+                ) : proofImage ? (
+                  <img src={proofImage} alt="Preuve de paiement" className="w-full max-h-96 object-contain bg-stone-50" />
+                ) : (
+                  <div className="h-64 flex items-center justify-center bg-stone-50 text-stone-400">
+                    <p>Aucune image disponible</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => handleConfirmPayment(proofDialog.payment_id)}
+                  className="flex-1 rounded-full bg-green-600 hover:bg-green-700"
+                  disabled={actionLoading === proofDialog.payment_id}
+                >
+                  {actionLoading === proofDialog.payment_id ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                  )}
+                  Confirmer le paiement
+                </Button>
+                <Button
+                  onClick={() => handleRejectPayment(proofDialog.payment_id)}
+                  variant="outline"
+                  className="flex-1 rounded-full text-red-600 hover:bg-red-50"
+                  disabled={actionLoading === proofDialog.payment_id}
+                >
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Rejeter
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
