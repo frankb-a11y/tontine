@@ -64,7 +64,8 @@ class UserLogin(BaseModel):
 class UserResponse(BaseModel):
     model_config = ConfigDict(extra="ignore")
     user_id: str
-    email: str
+    email: Optional[str] = None
+    whatsapp: Optional[str] = None
     name: str
     phone: Optional[str] = None
     picture: Optional[str] = None
