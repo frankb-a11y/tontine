@@ -230,12 +230,18 @@ class ApartCamAPITester:
 
     def test_get_apartment_availability(self):
         """Test getting apartment availability"""
-        if not hasattr(self, 'test_apartment_id'):
-            self.log_test("Get Apartment Availability", False, "No test apartment ID available")
+        # Get any apartment first for testing availability
+        success, apartments = self.run_test(
+            "Get Apartments for Availability Test", "GET", "apartments?limit=1", 200
+        )
+        
+        if not success or not apartments:
+            self.log_test("Get Apartment Availability", False, "No apartments available for testing")
             return False
             
+        apartment_id = apartments[0].get('apartment_id')
         return self.run_test(
-            "Get Apartment Availability", "GET", f"apartments/{self.test_apartment_id}/availability", 200
+            "Get Apartment Availability", "GET", f"apartments/{apartment_id}/availability", 200
         )[0]
 
     def test_my_apartments(self):
