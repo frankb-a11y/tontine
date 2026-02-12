@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_tests": 22,
-    "passed_tests": 22,
+    "total_tests": 43,
+    "passed_tests": 43,
     "failed_tests": 0,
     "success_rate": 100.0
   },
@@ -11,7 +11,8 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "message": "ApartCam API - R\u00e9servation d'appartements au Cameroun"
+        "message": "ApartCam API - R\u00e9servation d'appartements et voitures au Cameroun",
+        "version": "2.0"
       }
     },
     {
@@ -19,8 +20,9 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "message": "Database already seeded",
-        "count": 7
+        "message": "Database seeded",
+        "apartments": 8,
+        "cars": 6
       }
     },
     {
@@ -30,35 +32,43 @@
       "response": [
         {
           "name": "Douala",
-          "apartments_count": 3
+          "apartments_count": 4,
+          "cars_count": 4
         },
         {
           "name": "Yaound\u00e9",
-          "apartments_count": 2
+          "apartments_count": 2,
+          "cars_count": 2
         },
         {
           "name": "Bafoussam",
-          "apartments_count": 0
+          "apartments_count": 0,
+          "cars_count": 0
         },
         {
           "name": "Bamenda",
-          "apartments_count": 0
+          "apartments_count": 0,
+          "cars_count": 0
         },
         {
           "name": "Garoua",
-          "apartments_count": 0
+          "apartments_count": 0,
+          "cars_count": 0
         },
         {
           "name": "Maroua",
-          "apartments_count": 0
+          "apartments_count": 0,
+          "cars_count": 0
         },
         {
           "name": "Kribi",
-          "apartments_count": 1
+          "apartments_count": 1,
+          "cars_count": 0
         },
         {
           "name": "Limbe",
-          "apartments_count": 1
+          "apartments_count": 1,
+          "cars_count": 0
         }
       ]
     },
@@ -423,6 +433,30 @@
           "rating": 0.0,
           "reviews_count": 0,
           "created_at": "2026-02-12T11:25:15.080970+00:00"
+        },
+        {
+          "apartment_id": "apt_7fe1e805c244",
+          "owner_id": "user_e27e91d0d72e",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:34.706001+00:00"
         }
       ]
     },
@@ -509,6 +543,30 @@
           "rating": 0.0,
           "reviews_count": 0,
           "created_at": "2026-02-12T11:25:15.080970+00:00"
+        },
+        {
+          "apartment_id": "apt_7fe1e805c244",
+          "owner_id": "user_e27e91d0d72e",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:34.706001+00:00"
         }
       ]
     },
@@ -674,6 +732,30 @@
           "rating": 0.0,
           "reviews_count": 0,
           "created_at": "2026-02-12T11:25:15.080970+00:00"
+        },
+        {
+          "apartment_id": "apt_7fe1e805c244",
+          "owner_id": "user_e27e91d0d72e",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:34.706001+00:00"
         }
       ]
     },
@@ -816,8 +898,990 @@
           "rating": 0.0,
           "reviews_count": 0,
           "created_at": "2026-02-12T11:25:15.080970+00:00"
+        },
+        {
+          "apartment_id": "apt_7fe1e805c244",
+          "owner_id": "user_e27e91d0d72e",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:34.706001+00:00"
         }
       ]
+    },
+    {
+      "test": "Get All Cars",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        },
+        {
+          "car_id": "car_865808f39242",
+          "owner_id": "system",
+          "brand": "Mercedes-Benz",
+          "model": "Classe E",
+          "year": 2023,
+          "description": "Berline de prestige id\u00e9ale pour les rendez-vous d'affaires ou \u00e9v\u00e9nements sp\u00e9ciaux.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 75000.0,
+          "price_with_driver": 30000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Toit ouvrant",
+            "Son premium"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800",
+            "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800"
+          ],
+          "whatsapp_number": "+237670100002",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 28,
+          "created_at": "2026-02-12T12:00:46.895921+00:00"
+        },
+        {
+          "car_id": "car_ac8449a68a92",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Corolla",
+          "year": 2021,
+          "description": "Voiture \u00e9conomique et fiable pour les d\u00e9placements quotidiens. Faible consommation.",
+          "location": "Akwa, Douala",
+          "city": "Douala",
+          "price_per_day": 25000.0,
+          "price_with_driver": 15000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "Bluetooth",
+            "USB",
+            "\u00c9conomique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+            "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+          ],
+          "whatsapp_number": "+237691100003",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 67,
+          "created_at": "2026-02-12T12:00:46.895927+00:00"
+        },
+        {
+          "car_id": "car_6d9d00cebd2b",
+          "owner_id": "system",
+          "brand": "Mitsubishi",
+          "model": "Pajero",
+          "year": 2020,
+          "description": "4x4 robuste parfait pour les routes difficiles et les excursions. Id\u00e9al pour Kribi ou le Nord.",
+          "location": "Centre-ville, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 45000.0,
+          "price_with_driver": 20000.0,
+          "seats": 7,
+          "transmission": "manual",
+          "fuel_type": "diesel",
+          "features": [
+            "4x4",
+            "Climatisation",
+            "GPS",
+            "Robuste",
+            "Galerie de toit"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+          ],
+          "whatsapp_number": "+237677100004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 34,
+          "created_at": "2026-02-12T12:00:46.895933+00:00"
+        },
+        {
+          "car_id": "car_c726f41a30c1",
+          "owner_id": "system",
+          "brand": "Hyundai",
+          "model": "H1",
+          "year": 2022,
+          "description": "Minibus confortable pour les groupes ou les transferts a\u00e9roport. Climatis\u00e9 avec grand coffre.",
+          "location": "A\u00e9roport, Douala",
+          "city": "Douala",
+          "price_per_day": 60000.0,
+          "price_with_driver": 25000.0,
+          "seats": 9,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "Grand coffre",
+            "Confort groupe",
+            "Transfert a\u00e9roport"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+          ],
+          "whatsapp_number": "+237699100005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 52,
+          "created_at": "2026-02-12T12:00:46.895939+00:00"
+        },
+        {
+          "car_id": "car_4ad47d78f6ef",
+          "owner_id": "system",
+          "brand": "Range Rover",
+          "model": "Sport",
+          "year": 2023,
+          "description": "SUV de luxe ultime. Parfait pour les VIP et les occasions sp\u00e9ciales.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 120000.0,
+          "price_with_driver": 40000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Luxe",
+            "Climatisation",
+            "GPS",
+            "Si\u00e8ges cuir",
+            "Son premium",
+            "Toit panoramique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+            "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800"
+          ],
+          "whatsapp_number": "+237690200006",
+          "is_available": true,
+          "rating": 5.0,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T12:00:46.895945+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Cars - City Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        },
+        {
+          "car_id": "car_ac8449a68a92",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Corolla",
+          "year": 2021,
+          "description": "Voiture \u00e9conomique et fiable pour les d\u00e9placements quotidiens. Faible consommation.",
+          "location": "Akwa, Douala",
+          "city": "Douala",
+          "price_per_day": 25000.0,
+          "price_with_driver": 15000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "Bluetooth",
+            "USB",
+            "\u00c9conomique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+            "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+          ],
+          "whatsapp_number": "+237691100003",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 67,
+          "created_at": "2026-02-12T12:00:46.895927+00:00"
+        },
+        {
+          "car_id": "car_c726f41a30c1",
+          "owner_id": "system",
+          "brand": "Hyundai",
+          "model": "H1",
+          "year": 2022,
+          "description": "Minibus confortable pour les groupes ou les transferts a\u00e9roport. Climatis\u00e9 avec grand coffre.",
+          "location": "A\u00e9roport, Douala",
+          "city": "Douala",
+          "price_per_day": 60000.0,
+          "price_with_driver": 25000.0,
+          "seats": 9,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "Grand coffre",
+            "Confort groupe",
+            "Transfert a\u00e9roport"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+          ],
+          "whatsapp_number": "+237699100005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 52,
+          "created_at": "2026-02-12T12:00:46.895939+00:00"
+        },
+        {
+          "car_id": "car_4ad47d78f6ef",
+          "owner_id": "system",
+          "brand": "Range Rover",
+          "model": "Sport",
+          "year": 2023,
+          "description": "SUV de luxe ultime. Parfait pour les VIP et les occasions sp\u00e9ciales.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 120000.0,
+          "price_with_driver": 40000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Luxe",
+            "Climatisation",
+            "GPS",
+            "Si\u00e8ges cuir",
+            "Son premium",
+            "Toit panoramique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+            "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800"
+          ],
+          "whatsapp_number": "+237690200006",
+          "is_available": true,
+          "rating": 5.0,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T12:00:46.895945+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Cars - Price Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        },
+        {
+          "car_id": "car_ac8449a68a92",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Corolla",
+          "year": 2021,
+          "description": "Voiture \u00e9conomique et fiable pour les d\u00e9placements quotidiens. Faible consommation.",
+          "location": "Akwa, Douala",
+          "city": "Douala",
+          "price_per_day": 25000.0,
+          "price_with_driver": 15000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "Bluetooth",
+            "USB",
+            "\u00c9conomique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+            "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+          ],
+          "whatsapp_number": "+237691100003",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 67,
+          "created_at": "2026-02-12T12:00:46.895927+00:00"
+        },
+        {
+          "car_id": "car_6d9d00cebd2b",
+          "owner_id": "system",
+          "brand": "Mitsubishi",
+          "model": "Pajero",
+          "year": 2020,
+          "description": "4x4 robuste parfait pour les routes difficiles et les excursions. Id\u00e9al pour Kribi ou le Nord.",
+          "location": "Centre-ville, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 45000.0,
+          "price_with_driver": 20000.0,
+          "seats": 7,
+          "transmission": "manual",
+          "fuel_type": "diesel",
+          "features": [
+            "4x4",
+            "Climatisation",
+            "GPS",
+            "Robuste",
+            "Galerie de toit"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+          ],
+          "whatsapp_number": "+237677100004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 34,
+          "created_at": "2026-02-12T12:00:46.895933+00:00"
+        },
+        {
+          "car_id": "car_c726f41a30c1",
+          "owner_id": "system",
+          "brand": "Hyundai",
+          "model": "H1",
+          "year": 2022,
+          "description": "Minibus confortable pour les groupes ou les transferts a\u00e9roport. Climatis\u00e9 avec grand coffre.",
+          "location": "A\u00e9roport, Douala",
+          "city": "Douala",
+          "price_per_day": 60000.0,
+          "price_with_driver": 25000.0,
+          "seats": 9,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "Grand coffre",
+            "Confort groupe",
+            "Transfert a\u00e9roport"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+          ],
+          "whatsapp_number": "+237699100005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 52,
+          "created_at": "2026-02-12T12:00:46.895939+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Cars - Seats Filter",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        },
+        {
+          "car_id": "car_865808f39242",
+          "owner_id": "system",
+          "brand": "Mercedes-Benz",
+          "model": "Classe E",
+          "year": 2023,
+          "description": "Berline de prestige id\u00e9ale pour les rendez-vous d'affaires ou \u00e9v\u00e9nements sp\u00e9ciaux.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 75000.0,
+          "price_with_driver": 30000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Toit ouvrant",
+            "Son premium"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800",
+            "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800"
+          ],
+          "whatsapp_number": "+237670100002",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 28,
+          "created_at": "2026-02-12T12:00:46.895921+00:00"
+        },
+        {
+          "car_id": "car_ac8449a68a92",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Corolla",
+          "year": 2021,
+          "description": "Voiture \u00e9conomique et fiable pour les d\u00e9placements quotidiens. Faible consommation.",
+          "location": "Akwa, Douala",
+          "city": "Douala",
+          "price_per_day": 25000.0,
+          "price_with_driver": 15000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "Bluetooth",
+            "USB",
+            "\u00c9conomique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+            "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+          ],
+          "whatsapp_number": "+237691100003",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 67,
+          "created_at": "2026-02-12T12:00:46.895927+00:00"
+        },
+        {
+          "car_id": "car_6d9d00cebd2b",
+          "owner_id": "system",
+          "brand": "Mitsubishi",
+          "model": "Pajero",
+          "year": 2020,
+          "description": "4x4 robuste parfait pour les routes difficiles et les excursions. Id\u00e9al pour Kribi ou le Nord.",
+          "location": "Centre-ville, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 45000.0,
+          "price_with_driver": 20000.0,
+          "seats": 7,
+          "transmission": "manual",
+          "fuel_type": "diesel",
+          "features": [
+            "4x4",
+            "Climatisation",
+            "GPS",
+            "Robuste",
+            "Galerie de toit"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+          ],
+          "whatsapp_number": "+237677100004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 34,
+          "created_at": "2026-02-12T12:00:46.895933+00:00"
+        },
+        {
+          "car_id": "car_c726f41a30c1",
+          "owner_id": "system",
+          "brand": "Hyundai",
+          "model": "H1",
+          "year": 2022,
+          "description": "Minibus confortable pour les groupes ou les transferts a\u00e9roport. Climatis\u00e9 avec grand coffre.",
+          "location": "A\u00e9roport, Douala",
+          "city": "Douala",
+          "price_per_day": 60000.0,
+          "price_with_driver": 25000.0,
+          "seats": 9,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "Grand coffre",
+            "Confort groupe",
+            "Transfert a\u00e9roport"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+          ],
+          "whatsapp_number": "+237699100005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 52,
+          "created_at": "2026-02-12T12:00:46.895939+00:00"
+        },
+        {
+          "car_id": "car_4ad47d78f6ef",
+          "owner_id": "system",
+          "brand": "Range Rover",
+          "model": "Sport",
+          "year": 2023,
+          "description": "SUV de luxe ultime. Parfait pour les VIP et les occasions sp\u00e9ciales.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 120000.0,
+          "price_with_driver": 40000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Luxe",
+            "Climatisation",
+            "GPS",
+            "Si\u00e8ges cuir",
+            "Son premium",
+            "Toit panoramique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+            "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800"
+          ],
+          "whatsapp_number": "+237690200006",
+          "is_available": true,
+          "rating": 5.0,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T12:00:46.895945+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Featured Cars",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_4ad47d78f6ef",
+          "owner_id": "system",
+          "brand": "Range Rover",
+          "model": "Sport",
+          "year": 2023,
+          "description": "SUV de luxe ultime. Parfait pour les VIP et les occasions sp\u00e9ciales.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 120000.0,
+          "price_with_driver": 40000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Luxe",
+            "Climatisation",
+            "GPS",
+            "Si\u00e8ges cuir",
+            "Son premium",
+            "Toit panoramique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+            "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800"
+          ],
+          "whatsapp_number": "+237690200006",
+          "is_available": true,
+          "rating": 5.0,
+          "reviews_count": 15,
+          "created_at": "2026-02-12T12:00:46.895945+00:00"
+        },
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        },
+        {
+          "car_id": "car_865808f39242",
+          "owner_id": "system",
+          "brand": "Mercedes-Benz",
+          "model": "Classe E",
+          "year": 2023,
+          "description": "Berline de prestige id\u00e9ale pour les rendez-vous d'affaires ou \u00e9v\u00e9nements sp\u00e9ciaux.",
+          "location": "Bastos, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 75000.0,
+          "price_with_driver": 30000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Toit ouvrant",
+            "Son premium"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800",
+            "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800"
+          ],
+          "whatsapp_number": "+237670100002",
+          "is_available": true,
+          "rating": 4.8,
+          "reviews_count": 28,
+          "created_at": "2026-02-12T12:00:46.895921+00:00"
+        },
+        {
+          "car_id": "car_c726f41a30c1",
+          "owner_id": "system",
+          "brand": "Hyundai",
+          "model": "H1",
+          "year": 2022,
+          "description": "Minibus confortable pour les groupes ou les transferts a\u00e9roport. Climatis\u00e9 avec grand coffre.",
+          "location": "A\u00e9roport, Douala",
+          "city": "Douala",
+          "price_per_day": 60000.0,
+          "price_with_driver": 25000.0,
+          "seats": 9,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "Grand coffre",
+            "Confort groupe",
+            "Transfert a\u00e9roport"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+          ],
+          "whatsapp_number": "+237699100005",
+          "is_available": true,
+          "rating": 4.7,
+          "reviews_count": 52,
+          "created_at": "2026-02-12T12:00:46.895939+00:00"
+        },
+        {
+          "car_id": "car_6d9d00cebd2b",
+          "owner_id": "system",
+          "brand": "Mitsubishi",
+          "model": "Pajero",
+          "year": 2020,
+          "description": "4x4 robuste parfait pour les routes difficiles et les excursions. Id\u00e9al pour Kribi ou le Nord.",
+          "location": "Centre-ville, Yaound\u00e9",
+          "city": "Yaound\u00e9",
+          "price_per_day": 45000.0,
+          "price_with_driver": 20000.0,
+          "seats": 7,
+          "transmission": "manual",
+          "fuel_type": "diesel",
+          "features": [
+            "4x4",
+            "Climatisation",
+            "GPS",
+            "Robuste",
+            "Galerie de toit"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+          ],
+          "whatsapp_number": "+237677100004",
+          "is_available": true,
+          "rating": 4.6,
+          "reviews_count": 34,
+          "created_at": "2026-02-12T12:00:46.895933+00:00"
+        },
+        {
+          "car_id": "car_ac8449a68a92",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Corolla",
+          "year": 2021,
+          "description": "Voiture \u00e9conomique et fiable pour les d\u00e9placements quotidiens. Faible consommation.",
+          "location": "Akwa, Douala",
+          "city": "Douala",
+          "price_per_day": 25000.0,
+          "price_with_driver": 15000.0,
+          "seats": 5,
+          "transmission": "automatic",
+          "fuel_type": "essence",
+          "features": [
+            "Climatisation",
+            "Bluetooth",
+            "USB",
+            "\u00c9conomique"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+            "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+          ],
+          "whatsapp_number": "+237691100003",
+          "is_available": true,
+          "rating": 4.5,
+          "reviews_count": 67,
+          "created_at": "2026-02-12T12:00:46.895927+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Cars for ID Test",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Specific Car",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "car_id": "car_235ee1fdbe55",
+        "owner_id": "system",
+        "brand": "Toyota",
+        "model": "Land Cruiser Prado",
+        "year": 2022,
+        "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+        "location": "Bonapriso, Douala",
+        "city": "Douala",
+        "price_per_day": 50000.0,
+        "price_with_driver": 25000.0,
+        "seats": 7,
+        "transmission": "automatic",
+        "fuel_type": "diesel",
+        "features": [
+          "Climatisation",
+          "GPS",
+          "Bluetooth",
+          "Si\u00e8ges cuir",
+          "Cam\u00e9ra recul"
+        ],
+        "images": [
+          "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+          "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+        ],
+        "whatsapp_number": "+237690100001",
+        "is_available": true,
+        "rating": 4.9,
+        "reviews_count": 45,
+        "created_at": "2026-02-12T12:00:46.895900+00:00"
+      }
+    },
+    {
+      "test": "Get Cars for Availability Test",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Get Car Availability",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "unavailable_dates": []
+      }
     },
     {
       "test": "User Registration",
@@ -825,15 +1889,16 @@
       "message": "Status: 200",
       "response": {
         "user": {
-          "user_id": "user_e27e91d0d72e",
-          "email": "test_user_20260212_112534@gmail.com",
+          "user_id": "user_7879c5e9c87b",
+          "email": "test_user_20260212_120320@gmail.com",
           "name": "Test User",
           "phone": "+237690000999",
           "picture": null,
-          "is_owner": true,
-          "created_at": "2026-02-12T11:25:34.596450+00:00"
+          "role": "owner",
+          "kyc_status": "not_submitted",
+          "created_at": "2026-02-12T12:03:20.504927+00:00"
         },
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl9lMjdlOTFkMGQ3MmUiLCJleHAiOjE3NzE1MDAzMzR9.ZnHwCQvZolvssHO3y5wz21VsA8YvlofHV247kG8fFl0"
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl83ODc5YzVlOWM4N2IiLCJleHAiOjE3NzE1MDI2MDB9.fsj7p_yEdqBxobI6Kv2kzaTXWyQG0PMaw3_AG6KCfe0"
       }
     },
     {
@@ -855,13 +1920,166 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "user_id": "user_e27e91d0d72e",
-        "email": "test_user_20260212_112534@gmail.com",
+        "user_id": "user_7879c5e9c87b",
+        "email": "test_user_20260212_120320@gmail.com",
         "name": "Test User",
         "phone": "+237690000999",
         "picture": null,
-        "is_owner": true,
-        "created_at": "2026-02-12T11:25:34.596450+00:00"
+        "role": "owner",
+        "kyc_status": "not_submitted",
+        "created_at": "2026-02-12T12:03:20.504927+00:00"
+      }
+    },
+    {
+      "test": "Admin Login",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "user": {
+          "user_id": "user_61d5754dc484",
+          "email": "admin@apartcam.cm",
+          "name": "Admin ApartCam",
+          "phone": "+237600000000",
+          "picture": null,
+          "role": "admin",
+          "kyc_status": "verified",
+          "created_at": "2026-02-12T12:00:46.893716+00:00"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl82MWQ1NzU0ZGM0ODQiLCJleHAiOjE3NzE1MDI2MDB9.Dg5BbvKNUEVwbXUk0tPv4G0knQwpQY76aXgLeBJdpx0"
+      }
+    },
+    {
+      "test": "Admin Token Storage",
+      "success": true,
+      "message": "Admin token received: True",
+      "response": null
+    },
+    {
+      "test": "Admin Role Verification",
+      "success": true,
+      "message": "Admin role confirmed",
+      "response": null
+    },
+    {
+      "test": "Admin Stats",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "total_users": 8,
+        "total_owners": 1,
+        "total_apartments": 8,
+        "total_cars": 6,
+        "total_bookings": 2,
+        "total_commissions": 0,
+        "pending_kyc": 0
+      }
+    },
+    {
+      "test": "Admin Stats Fields",
+      "success": true,
+      "message": "All expected fields present",
+      "response": null
+    },
+    {
+      "test": "Admin Users",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "users": [
+          {
+            "user_id": "user_e1611e215d15",
+            "email": "test_user_20260212_111908@gmail.com",
+            "name": "Test User",
+            "phone": "+237690000999",
+            "picture": null,
+            "is_owner": true,
+            "created_at": "2026-02-12T11:19:08.465414+00:00"
+          },
+          {
+            "user_id": "user_c7c118ff7bc1",
+            "email": "test@example.com",
+            "name": "Test User",
+            "phone": "+237690000001",
+            "picture": null,
+            "is_owner": true,
+            "created_at": "2026-02-12T11:22:19.250034+00:00"
+          },
+          {
+            "user_id": "user_425899b91fdd",
+            "email": "newtest1770895440@example.com",
+            "name": "Test User",
+            "phone": null,
+            "picture": null,
+            "is_owner": true,
+            "created_at": "2026-02-12T11:24:00.327233+00:00"
+          },
+          {
+            "user_id": "user_5e4d82ded83a",
+            "email": "test_user_20260212_112514@gmail.com",
+            "name": "Test User",
+            "phone": "+237690000999",
+            "picture": null,
+            "is_owner": true,
+            "created_at": "2026-02-12T11:25:14.955770+00:00"
+          },
+          {
+            "user_id": "user_e27e91d0d72e",
+            "email": "test_user_20260212_112534@gmail.com",
+            "name": "Test User",
+            "phone": "+237690000999",
+            "picture": null,
+            "is_owner": true,
+            "created_at": "2026-02-12T11:25:34.596450+00:00"
+          },
+          {
+            "user_id": "user_104f311dc988",
+            "email": "frankdestel@gmail.com",
+            "name": "Frank",
+            "phone": null,
+            "picture": "https://lh3.googleusercontent.com/a/ACg8ocI4NtPNeAOCe1RwqxiLxpo6sFZ1NlxM_3AITsyZA5zwSwqanLvtwA=s96-c",
+            "is_owner": false,
+            "created_at": "2026-02-12T11:42:36.725228+00:00"
+          },
+          {
+            "user_id": "user_61d5754dc484",
+            "email": "admin@apartcam.cm",
+            "name": "Admin ApartCam",
+            "phone": "+237600000000",
+            "picture": null,
+            "role": "admin",
+            "kyc_status": "verified",
+            "created_at": "2026-02-12T12:00:46.893716+00:00"
+          },
+          {
+            "user_id": "user_7879c5e9c87b",
+            "email": "test_user_20260212_120320@gmail.com",
+            "name": "Test User",
+            "phone": "+237690000999",
+            "picture": null,
+            "role": "owner",
+            "kyc_status": "not_submitted",
+            "created_at": "2026-02-12T12:03:20.504927+00:00"
+          }
+        ],
+        "total": 8
+      }
+    },
+    {
+      "test": "KYC Status",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "kyc_status": "not_submitted",
+        "submission": null
+      }
+    },
+    {
+      "test": "KYC Submit",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "message": "KYC submitted successfully",
+        "kyc_id": "kyc_4889a67fce89"
       }
     },
     {
@@ -869,8 +2087,8 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "apartment_id": "apt_7fe1e805c244",
-        "owner_id": "user_e27e91d0d72e",
+        "apartment_id": "apt_1040de82ed70",
+        "owner_id": "user_7879c5e9c87b",
         "title": "Test Apartment by Testing Suite",
         "description": "This is a test apartment created by the testing suite",
         "location": "Test Location, Bonapriso",
@@ -890,13 +2108,13 @@
         "is_available": true,
         "rating": 0.0,
         "reviews_count": 0,
-        "created_at": "2026-02-12T11:25:34.706001+00:00"
+        "created_at": "2026-02-12T12:03:21.125314+00:00"
       }
     },
     {
       "test": "Apartment Creation",
       "success": true,
-      "message": "Apartment ID: apt_7fe1e805c244",
+      "message": "Apartment ID: apt_1040de82ed70",
       "response": null
     },
     {
@@ -904,8 +2122,8 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "apartment_id": "apt_7fe1e805c244",
-        "owner_id": "user_e27e91d0d72e",
+        "apartment_id": "apt_1040de82ed70",
+        "owner_id": "user_7879c5e9c87b",
         "title": "Test Apartment by Testing Suite",
         "description": "This is a test apartment created by the testing suite",
         "location": "Test Location, Bonapriso",
@@ -925,7 +2143,7 @@
         "is_available": true,
         "rating": 0.0,
         "reviews_count": 0,
-        "created_at": "2026-02-12T11:25:34.706001+00:00"
+        "created_at": "2026-02-12T12:03:21.125314+00:00"
       }
     },
     {
@@ -976,8 +2194,8 @@
       "message": "Status: 200",
       "response": [
         {
-          "apartment_id": "apt_7fe1e805c244",
-          "owner_id": "user_e27e91d0d72e",
+          "apartment_id": "apt_1040de82ed70",
+          "owner_id": "user_7879c5e9c87b",
           "title": "Test Apartment by Testing Suite",
           "description": "This is a test apartment created by the testing suite",
           "location": "Test Location, Bonapriso",
@@ -997,7 +2215,7 @@
           "is_available": true,
           "rating": 0.0,
           "reviews_count": 0,
-          "created_at": "2026-02-12T11:25:34.706001+00:00"
+          "created_at": "2026-02-12T12:03:21.125314+00:00"
         }
       ]
     },
@@ -1036,22 +2254,102 @@
       ]
     },
     {
-      "test": "Create Booking",
+      "test": "Create Apartment Booking",
       "success": true,
       "message": "Status: 200",
       "response": {
-        "booking_id": "book_fba0ff59c6e0",
-        "apartment_id": "apt_d162fb942119",
-        "user_id": "user_e27e91d0d72e",
-        "check_in": "2026-02-19",
-        "check_out": "2026-02-22",
+        "booking_id": "book_0e9a09b79dbc",
+        "item_type": "apartment",
+        "item_id": "apt_d162fb942119",
+        "user_id": "user_7879c5e9c87b",
+        "check_in": "2026-02-19T10:00:00",
+        "check_out": "2026-02-22T10:00:00",
         "guests": 2,
+        "with_driver": false,
+        "subtotal": 105000.0,
+        "discount_percent": 0.0,
+        "commission": 10500.0,
         "total_price": 105000.0,
+        "owner_receives": 94500.0,
         "payment_method": "paypal",
         "payment_status": "pending",
         "status": "pending",
-        "created_at": "2026-02-12T11:25:34.931573+00:00"
+        "created_at": "2026-02-12T12:03:21.346332+00:00"
       }
+    },
+    {
+      "test": "Get Cars for Booking",
+      "success": true,
+      "message": "Status: 200",
+      "response": [
+        {
+          "car_id": "car_235ee1fdbe55",
+          "owner_id": "system",
+          "brand": "Toyota",
+          "model": "Land Cruiser Prado",
+          "year": 2022,
+          "description": "SUV luxueux parfait pour les d\u00e9placements en ville ou les voyages. Climatisation, GPS, si\u00e8ges cuir.",
+          "location": "Bonapriso, Douala",
+          "city": "Douala",
+          "price_per_day": 50000.0,
+          "price_with_driver": 25000.0,
+          "seats": 7,
+          "transmission": "automatic",
+          "fuel_type": "diesel",
+          "features": [
+            "Climatisation",
+            "GPS",
+            "Bluetooth",
+            "Si\u00e8ges cuir",
+            "Cam\u00e9ra recul"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"
+          ],
+          "whatsapp_number": "+237690100001",
+          "is_available": true,
+          "rating": 4.9,
+          "reviews_count": 45,
+          "created_at": "2026-02-12T12:00:46.895900+00:00"
+        }
+      ]
+    },
+    {
+      "test": "Create Car Booking",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "booking_id": "book_2965e2adaa0e",
+        "item_type": "car",
+        "item_id": "car_235ee1fdbe55",
+        "user_id": "user_7879c5e9c87b",
+        "check_in": "2026-02-19T10:00:00",
+        "check_out": "2026-02-26T10:00:00",
+        "guests": 2,
+        "with_driver": true,
+        "subtotal": 525000.0,
+        "discount_percent": 20.0,
+        "commission": 42000.0,
+        "total_price": 420000.0,
+        "owner_receives": 378000.0,
+        "payment_method": "orange_money",
+        "payment_status": "pending",
+        "status": "pending",
+        "created_at": "2026-02-12T12:03:21.421576+00:00"
+      }
+    },
+    {
+      "test": "Car Discount Applied",
+      "success": true,
+      "message": "20% discount correctly applied for 7+ days",
+      "response": null
+    },
+    {
+      "test": "Commission Calculation",
+      "success": true,
+      "message": "Commission: 42000.0 XAF",
+      "response": null
     },
     {
       "test": "Get My Bookings",
@@ -1059,17 +2357,42 @@
       "message": "Status: 200",
       "response": [
         {
-          "booking_id": "book_fba0ff59c6e0",
-          "apartment_id": "apt_d162fb942119",
-          "user_id": "user_e27e91d0d72e",
-          "check_in": "2026-02-19",
-          "check_out": "2026-02-22",
+          "booking_id": "book_2965e2adaa0e",
+          "item_type": "car",
+          "item_id": "car_235ee1fdbe55",
+          "user_id": "user_7879c5e9c87b",
+          "check_in": "2026-02-19T10:00:00",
+          "check_out": "2026-02-26T10:00:00",
           "guests": 2,
+          "with_driver": true,
+          "subtotal": 525000.0,
+          "discount_percent": 20.0,
+          "commission": 42000.0,
+          "total_price": 420000.0,
+          "owner_receives": 378000.0,
+          "payment_method": "orange_money",
+          "payment_status": "pending",
+          "status": "pending",
+          "created_at": "2026-02-12T12:03:21.421576+00:00"
+        },
+        {
+          "booking_id": "book_0e9a09b79dbc",
+          "item_type": "apartment",
+          "item_id": "apt_d162fb942119",
+          "user_id": "user_7879c5e9c87b",
+          "check_in": "2026-02-19T10:00:00",
+          "check_out": "2026-02-22T10:00:00",
+          "guests": 2,
+          "with_driver": false,
+          "subtotal": 105000.0,
+          "discount_percent": 0.0,
+          "commission": 10500.0,
           "total_price": 105000.0,
+          "owner_receives": 94500.0,
           "payment_method": "paypal",
           "payment_status": "pending",
           "status": "pending",
-          "created_at": "2026-02-12T11:25:34.931573+00:00"
+          "created_at": "2026-02-12T12:03:21.346332+00:00"
         }
       ]
     },
@@ -1078,12 +2401,12 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "payment_id": "pay_cb2cd48a7583",
+        "payment_id": "pay_4e4528789d9d",
         "method": "orange_money",
-        "reference": "APTCAM-D48A7583",
-        "amount": 105000,
+        "reference": "APTCAM-28789D9D",
+        "amount": 105000.0,
         "currency": "XAF",
-        "instructions": "Composez *126# puis s\u00e9lectionnez 'Paiement marchand'. Entrez le code: APTCAM-D48A7583 et le montant: 105000 XAF"
+        "instructions": "Composez *126# puis s\u00e9lectionnez 'Paiement marchand'. Entrez le code: APTCAM-28789D9D et le montant: 105000 XAF"
       }
     }
   ]
