@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, useLocation, useNavigate, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Toaster, toast } from "sonner";
 
@@ -9,11 +9,15 @@ import { Navbar } from "./components/Navbar";
 import { HomePage } from "./pages/HomePage";
 import { ApartmentsPage } from "./pages/ApartmentsPage";
 import { ApartmentDetailPage } from "./pages/ApartmentDetailPage";
+import { CarsPage } from "./pages/CarsPage";
+import { CarDetailPage } from "./pages/CarDetailPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { AdminDashboard } from "./pages/AdminDashboard";
 import { BookingPage } from "./pages/BookingPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { KYCPage } from "./pages/KYCPage";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
@@ -49,6 +53,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     checkAuth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   const login = async (email, password) => {
@@ -128,6 +133,7 @@ const AuthCallback = () => {
     };
 
     processAuth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -141,7 +147,7 @@ const AuthCallback = () => {
 };
 
 // Protected Route
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, requiredRole = null }) => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -150,7 +156,11 @@ const ProtectedRoute = ({ children }) => {
     if (!loading && !user && !location.state?.user) {
       navigate('/login');
     }
-  }, [user, loading, navigate, location.state]);
+    if (!loading && user && requiredRole && user.role !== requiredRole) {
+      toast.error("Accès non autorisé");
+      navigate('/dashboard');
+    }
+  }, [user, loading, navigate, location.state, requiredRole]);
 
   if (loading) {
     return (
@@ -161,6 +171,10 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!user && !location.state?.user) {
+    return null;
+  }
+
+  if (requiredRole && user?.role !== requiredRole) {
     return null;
   }
 
@@ -181,12 +195,16 @@ const AppRouter = () => {
       <Route path="/" element={<HomePage />} />
       <Route path="/apartments" element={<ApartmentsPage />} />
       <Route path="/apartments/:id" element={<ApartmentDetailPage />} />
+      <Route path="/cars" element={<CarsPage />} />
+      <Route path="/cars/:id" element={<CarDetailPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
       <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-      <Route path="/booking/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
+      <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/booking/:type/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+      <Route path="/kyc" element={<ProtectedRoute><KYCPage /></ProtectedRoute>} />
     </Routes>
   );
 };
