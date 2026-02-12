@@ -206,6 +206,7 @@ const AppRouter = () => {
       <Route path="/booking/:type/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/kyc" element={<ProtectedRoute><KYCPage /></ProtectedRoute>} />
+      <Route path="/whatsapp-booking" element={<WhatsAppBookingPage />} />
     </Routes>
   );
 };
