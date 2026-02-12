@@ -304,8 +304,12 @@ class ApartCamAPITester:
 
     def test_payment_initiation(self):
         """Test payment initiation"""
-        if not self.token or not hasattr(self, 'test_booking_id'):
-            self.log_test("Payment Initiation", False, "No token or booking available - skipped")
+        if not self.token:
+            self.log_test("Payment Initiation", False, "No token available - skipped")
+            return False
+            
+        if not hasattr(self, 'test_booking_id'):
+            self.log_test("Payment Initiation", False, "No booking available - skipped")
             return False
             
         payment_data = {
