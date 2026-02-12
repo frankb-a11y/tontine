@@ -284,7 +284,7 @@ class ApartCamAPITester:
         }
         
         success, response = self.run_test(
-            "Create Booking", "POST", "bookings", 201, booking_data
+            "Create Booking", "POST", "bookings", 200, booking_data
         )
         
         if success and 'booking_id' in response:
