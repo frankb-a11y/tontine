@@ -129,7 +129,7 @@ class ApartCamAPITester:
         """Test user registration"""
         # Generate unique email for testing
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        test_email = f"test_user_{timestamp}@apartcam.test"
+        test_email = f"test_user_{timestamp}@gmail.com"
         
         user_data = {
             "email": test_email,
