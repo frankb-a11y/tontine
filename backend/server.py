@@ -280,11 +280,38 @@ async def get_owner_user(request: Request) -> dict:
 
 # ============ AUTH ROUTES ============
 
+def normalize_phone(phone: str) -> str:
+    """Normalize phone number to standard format"""
+    if not phone:
+        return None
+    # Remove all non-digits except +
+    cleaned = ''.join(c for c in phone if c.isdigit() or c == '+')
+    # Ensure + prefix for Cameroon numbers
+    if cleaned.startswith('237') and not cleaned.startswith('+'):
+        cleaned = '+' + cleaned
+    elif cleaned.startswith('6') and len(cleaned) == 9:
+        cleaned = '+237' + cleaned
+    return cleaned
+
 @api_router.post("/auth/register")
 async def register(user_data: UserCreate, response: Response):
-    existing = await db.users.find_one({"email": user_data.email}, {"_id": 0})
-    if existing:
-        raise HTTPException(status_code=400, detail="Email already registered")
+    # Check if registering with email or whatsapp
+    if not user_data.email and not user_data.whatsapp:
+        raise HTTPException(status_code=400, detail="Email or WhatsApp number required")
+    
+    # Normalize WhatsApp number
+    whatsapp = normalize_phone(user_data.whatsapp) if user_data.whatsapp else None
+    
+    # Check for existing user
+    if user_data.email:
+        existing = await db.users.find_one({"email": user_data.email}, {"_id": 0})
+        if existing:
+            raise HTTPException(status_code=400, detail="Email already registered")
+    
+    if whatsapp:
+        existing = await db.users.find_one({"whatsapp": whatsapp}, {"_id": 0})
+        if existing:
+            raise HTTPException(status_code=400, detail="WhatsApp number already registered")
     
     user_id = f"user_{uuid.uuid4().hex[:12]}"
     hashed_pw = hash_password(user_data.password)
@@ -292,12 +319,66 @@ async def register(user_data: UserCreate, response: Response):
     user_doc = {
         "user_id": user_id,
         "email": user_data.email,
+        "whatsapp": whatsapp,
         "password": hashed_pw,
         "name": user_data.name,
-        "phone": user_data.phone,
+        "phone": user_data.phone or whatsapp,
         "picture": None,
         "role": user_data.role,
         "kyc_status": "not_submitted",
+        "whatsapp_verified": False,  # For future OTP verification
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.users.insert_one(user_doc)
+    
+    token = create_token(user_id)
+    session_doc = {
+        "user_id": user_id,
+        "session_token": token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=JWT_EXPIRATION_HOURS)).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.user_sessions.insert_one(session_doc)
+    
+    response.set_cookie(
+        key="session_token",
+        value=token,
+        httponly=True,
+        secure=True,
+        samesite="none",
+        max_age=JWT_EXPIRATION_HOURS * 3600,
+        path="/"
+    )
+    
+    user_response = {k: v for k, v in user_doc.items() if k != "_id" and k != "password"}
+    return {"user": user_response, "token": token}
+
+@api_router.post("/auth/register/whatsapp")
+async def register_whatsapp(user_data: UserCreateWhatsApp, response: Response):
+    """Register with WhatsApp number only"""
+    whatsapp = normalize_phone(user_data.whatsapp)
+    if not whatsapp:
+        raise HTTPException(status_code=400, detail="Valid WhatsApp number required")
+    
+    existing = await db.users.find_one({"whatsapp": whatsapp}, {"_id": 0})
+    if existing:
+        raise HTTPException(status_code=400, detail="WhatsApp number already registered")
+    
+    user_id = f"user_{uuid.uuid4().hex[:12]}"
+    hashed_pw = hash_password(user_data.password)
+    
+    user_doc = {
+        "user_id": user_id,
+        "email": None,
+        "whatsapp": whatsapp,
+        "password": hashed_pw,
+        "name": user_data.name,
+        "phone": whatsapp,
+        "picture": None,
+        "role": user_data.role,
+        "kyc_status": "not_submitted",
+        "whatsapp_verified": False,
         "created_at": datetime.now(timezone.utc).isoformat()
     }
     
@@ -327,7 +408,19 @@ async def register(user_data: UserCreate, response: Response):
 
 @api_router.post("/auth/login")
 async def login(credentials: UserLogin, response: Response):
-    user = await db.users.find_one({"email": credentials.email}, {"_id": 0})
+    # Try to find user by email or whatsapp
+    identifier = credentials.identifier.strip()
+    normalized_phone = normalize_phone(identifier)
+    
+    # Check if identifier looks like an email or phone
+    if '@' in identifier:
+        user = await db.users.find_one({"email": identifier}, {"_id": 0})
+    else:
+        user = await db.users.find_one({"whatsapp": normalized_phone}, {"_id": 0})
+        if not user:
+            # Also try with phone field
+            user = await db.users.find_one({"phone": normalized_phone}, {"_id": 0})
+    
     if not user:
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
