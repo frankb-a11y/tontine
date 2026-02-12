@@ -224,8 +224,9 @@ async def register(user_data: UserCreate, response: Response):
         path="/"
     )
     
-    del user_doc["password"]
-    return {"user": user_doc, "token": token}
+    # Create clean response without _id (MongoDB mutates the dict)
+    user_response = {k: v for k, v in user_doc.items() if k != "_id" and k != "password"}
+    return {"user": user_response, "token": token}
 
 @api_router.post("/auth/login")
 async def login(credentials: UserLogin, response: Response):
