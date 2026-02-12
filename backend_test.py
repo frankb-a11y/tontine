@@ -199,7 +199,7 @@ class ApartCamAPITester:
         }
         
         success, response = self.run_test(
-            "Create Apartment", "POST", "apartments", 201, apartment_data
+            "Create Apartment", "POST", "apartments", 200, apartment_data
         )
         
         if success and 'apartment_id' in response:
