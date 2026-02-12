@@ -44,14 +44,21 @@ api_router = APIRouter(prefix="/api")
 # ============ MODELS ============
 
 class UserCreate(BaseModel):
-    email: EmailStr
+    email: Optional[EmailStr] = None
     password: str
     name: str
     phone: Optional[str] = None
+    whatsapp: Optional[str] = None  # WhatsApp number for registration
+    role: Literal["client", "owner"] = "client"
+
+class UserCreateWhatsApp(BaseModel):
+    whatsapp: str  # WhatsApp number (required)
+    password: str
+    name: str
     role: Literal["client", "owner"] = "client"
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    identifier: str  # Email OR WhatsApp number
     password: str
 
 class UserResponse(BaseModel):
