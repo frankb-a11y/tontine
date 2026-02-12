@@ -18,6 +18,7 @@ import { AdminDashboard } from "./pages/AdminDashboard";
 import { BookingPage } from "./pages/BookingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { KYCPage } from "./pages/KYCPage";
+import { WhatsAppBookingPage } from "./pages/WhatsAppBookingPage";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
