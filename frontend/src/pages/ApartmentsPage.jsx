@@ -72,12 +72,12 @@ export const ApartmentsPage = () => {
       {/* City */}
       <div>
         <label className="text-sm font-medium text-stone-700 mb-2 block">Ville</label>
-        <Select value={filters.city} onValueChange={(v) => handleFilterChange("city", v)}>
+        <Select value={filters.city || "all"} onValueChange={(v) => handleFilterChange("city", v === "all" ? "" : v)}>
           <SelectTrigger className="w-full" data-testid="filter-city">
             <SelectValue placeholder="Toutes les villes" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">Toutes les villes</SelectItem>
+            <SelectItem value="all">Toutes les villes</SelectItem>
             {cities.map(city => (
               <SelectItem key={city} value={city}>{city}</SelectItem>
             ))}
