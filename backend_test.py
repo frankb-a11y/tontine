@@ -136,7 +136,7 @@ class ApartCamAPITester:
             "password": "TestPass123!",
             "name": "Test User",
             "phone": "+237690000999",
-            "is_owner": True
+            "role": "owner"
         }
         
         success, response = self.run_test(
