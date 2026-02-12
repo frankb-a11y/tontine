@@ -179,6 +179,226 @@ class ApartCamAPITester:
             "Get User Profile", "GET", "auth/me", 200
         )[0]
 
+    # === CARS TESTS ===
+    def test_get_cars(self):
+        """Test cars listing endpoint"""
+        success1, data1 = self.run_test(
+            "Get All Cars", "GET", "cars", 200
+        )
+        
+        # Test with city filter
+        success2, data2 = self.run_test(
+            "Get Cars - City Filter", "GET", "cars?city=Douala", 200
+        )
+        
+        # Test with price filter
+        success3, data3 = self.run_test(
+            "Get Cars - Price Filter", "GET", "cars?min_price=20000&max_price=60000", 200
+        )
+        
+        # Test with seats filter
+        success4, data4 = self.run_test(
+            "Get Cars - Seats Filter", "GET", "cars?seats=5", 200
+        )
+        
+        return success1 and success2 and success3 and success4
+
+    def test_get_featured_cars(self):
+        """Test featured cars endpoint"""
+        return self.run_test(
+            "Get Featured Cars", "GET", "cars/featured", 200
+        )[0]
+
+    def test_get_specific_car(self):
+        """Test getting a specific car"""
+        # Get any car first
+        success, cars = self.run_test(
+            "Get Cars for ID Test", "GET", "cars?limit=1", 200
+        )
+        if success and cars and len(cars) > 0:
+            car_id = cars[0].get('car_id')
+            return self.run_test(
+                "Get Specific Car", "GET", f"cars/{car_id}", 200
+            )[0]
+        else:
+            self.log_test("Get Specific Car", False, "No cars available for testing")
+            return False
+
+    def test_car_availability(self):
+        """Test car availability endpoint"""
+        # Get any car first
+        success, cars = self.run_test(
+            "Get Cars for Availability Test", "GET", "cars?limit=1", 200
+        )
+        
+        if not success or not cars:
+            self.log_test("Get Car Availability", False, "No cars available for testing")
+            return False
+            
+        car_id = cars[0].get('car_id')
+        return self.run_test(
+            "Get Car Availability", "GET", f"cars/{car_id}/availability", 200
+        )[0]
+
+    # === ADMIN TESTS ===
+    def test_admin_login(self):
+        """Test admin login with provided credentials"""
+        admin_data = {
+            "email": "admin@apartcam.cm",
+            "password": "admin123"
+        }
+        
+        success, response = self.run_test(
+            "Admin Login", "POST", "auth/login", 200, admin_data
+        )
+        
+        if success:
+            self.admin_token = response.get('token')
+            self.admin_user = response.get('user')
+            self.log_test("Admin Token Storage", bool(self.admin_token), f"Admin token received: {bool(self.admin_token)}")
+            
+            # Verify admin role
+            if self.admin_user and self.admin_user.get('role') == 'admin':
+                self.log_test("Admin Role Verification", True, "Admin role confirmed")
+            else:
+                self.log_test("Admin Role Verification", False, f"Expected admin role, got: {self.admin_user.get('role') if self.admin_user else 'None'}")
+        
+        return success
+
+    def test_admin_stats(self):
+        """Test admin stats endpoint"""
+        if not hasattr(self, 'admin_token') or not self.admin_token:
+            self.log_test("Admin Stats", False, "No admin token available - skipped")
+            return False
+            
+        # Temporarily store current token and use admin token
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, data = self.run_test(
+            "Admin Stats", "GET", "admin/stats", 200
+        )
+        
+        # Restore original token
+        self.token = old_token
+        
+        if success and data:
+            # Verify expected stats fields
+            expected_fields = ['total_users', 'total_owners', 'total_apartments', 'total_cars', 'total_bookings', 'total_commissions', 'pending_kyc']
+            missing_fields = [field for field in expected_fields if field not in data]
+            if missing_fields:
+                self.log_test("Admin Stats Fields", False, f"Missing fields: {missing_fields}")
+            else:
+                self.log_test("Admin Stats Fields", True, "All expected fields present")
+        
+        return success
+
+    def test_admin_users(self):
+        """Test admin users endpoint"""
+        if not hasattr(self, 'admin_token') or not self.admin_token:
+            self.log_test("Admin Users", False, "No admin token available - skipped")
+            return False
+            
+        # Temporarily store current token and use admin token
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, data = self.run_test(
+            "Admin Users", "GET", "admin/users", 200
+        )
+        
+        # Restore original token
+        self.token = old_token
+        
+        return success
+
+    # === KYC TESTS ===
+    def test_kyc_status(self):
+        """Test KYC status endpoint"""
+        if not self.token:
+            self.log_test("KYC Status", False, "No token available - skipped")
+            return False
+            
+        return self.run_test(
+            "KYC Status", "GET", "kyc/status", 200
+        )[0]
+
+    def test_kyc_submit(self):
+        """Test KYC submission"""
+        if not self.token:
+            self.log_test("KYC Submit", False, "No token available - skipped")
+            return False
+        
+        # Create fake base64 image data for testing
+        fake_image = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
+        
+        kyc_data = {
+            "id_card_front": fake_image,
+            "id_card_back": fake_image,
+            "selfie": fake_image
+        }
+        
+        success, response = self.run_test(
+            "KYC Submit", "POST", "kyc/submit", 200, kyc_data
+        )
+        
+        if success and 'kyc_id' in response:
+            self.test_kyc_id = response['kyc_id']
+        
+        return success
+
+    # === BOOKING TESTS (Updated for Cars) ===
+    def test_create_car_booking(self):
+        """Test creating a car booking with discounts"""
+        if not self.token:
+            self.log_test("Create Car Booking", False, "No token available - skipped")
+            return False
+            
+        # Get a car first
+        success, cars = self.run_test(
+            "Get Cars for Booking", "GET", "cars?limit=1", 200
+        )
+        
+        if not success or not cars:
+            self.log_test("Create Car Booking", False, "No cars available for booking")
+            return False
+            
+        car_id = cars[0].get('car_id')
+        
+        # Create booking data with 7 days to test discount
+        check_in = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%dT10:00:00")
+        check_out = (datetime.now() + timedelta(days=14)).strftime("%Y-%m-%dT10:00:00")
+        
+        booking_data = {
+            "item_type": "car",
+            "item_id": car_id,
+            "check_in": check_in,
+            "check_out": check_out,
+            "guests": 2,
+            "with_driver": True,
+            "payment_method": "orange_money"
+        }
+        
+        success, response = self.run_test(
+            "Create Car Booking", "POST", "bookings", 200, booking_data
+        )
+        
+        if success and 'booking_id' in response:
+            self.test_car_booking_id = response['booking_id']
+            # Verify discount was applied (7+ days should get 20% discount)
+            if 'discount_percent' in response and response['discount_percent'] == 20.0:
+                self.log_test("Car Discount Applied", True, "20% discount correctly applied for 7+ days")
+            else:
+                self.log_test("Car Discount Applied", False, f"Expected 20% discount, got: {response.get('discount_percent')}")
+                
+            # Verify commission calculation
+            if 'commission' in response and response['commission'] > 0:
+                self.log_test("Commission Calculation", True, f"Commission: {response['commission']} XAF")
+            else:
+                self.log_test("Commission Calculation", False, "No commission calculated")
+        
+        return success
+
     def test_create_apartment(self):
         """Test creating an apartment"""
         if not self.token:
