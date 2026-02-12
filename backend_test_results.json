@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_tests": 22,
-    "passed_tests": 19,
-    "failed_tests": 3,
-    "success_rate": 86.36363636363636
+    "passed_tests": 22,
+    "failed_tests": 0,
+    "success_rate": 100.0
   },
   "detailed_results": [
     {
@@ -20,7 +20,7 @@
       "message": "Status: 200",
       "response": {
         "message": "Database already seeded",
-        "count": 6
+        "count": 7
       }
     },
     {
@@ -30,7 +30,7 @@
       "response": [
         {
           "name": "Douala",
-          "apartments_count": 2
+          "apartments_count": 3
         },
         {
           "name": "Yaound\u00e9",
@@ -399,6 +399,30 @@
           "rating": 4.4,
           "reviews_count": 12,
           "created_at": "2026-02-12T11:17:16.990188+00:00"
+        },
+        {
+          "apartment_id": "apt_e03c9809b391",
+          "owner_id": "user_5e4d82ded83a",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:15.080970+00:00"
         }
       ]
     },
@@ -461,6 +485,30 @@
           "rating": 4.6,
           "reviews_count": 15,
           "created_at": "2026-02-12T11:17:16.990177+00:00"
+        },
+        {
+          "apartment_id": "apt_e03c9809b391",
+          "owner_id": "user_5e4d82ded83a",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:15.080970+00:00"
         }
       ]
     },
@@ -602,6 +650,30 @@
           "rating": 4.4,
           "reviews_count": 12,
           "created_at": "2026-02-12T11:17:16.990188+00:00"
+        },
+        {
+          "apartment_id": "apt_e03c9809b391",
+          "owner_id": "user_5e4d82ded83a",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:15.080970+00:00"
         }
       ]
     },
@@ -720,6 +792,30 @@
           "rating": 4.4,
           "reviews_count": 12,
           "created_at": "2026-02-12T11:17:16.990188+00:00"
+        },
+        {
+          "apartment_id": "apt_e03c9809b391",
+          "owner_id": "user_5e4d82ded83a",
+          "title": "Test Apartment by Testing Suite",
+          "description": "This is a test apartment created by the testing suite",
+          "location": "Test Location, Bonapriso",
+          "city": "Douala",
+          "price_per_night": 25000.0,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "amenities": [
+            "WiFi",
+            "Climatisation",
+            "Parking"
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
+          ],
+          "whatsapp_number": "+237690000001",
+          "is_available": true,
+          "rating": 0.0,
+          "reviews_count": 0,
+          "created_at": "2026-02-12T11:25:15.080970+00:00"
         }
       ]
     },
@@ -729,15 +825,15 @@
       "message": "Status: 200",
       "response": {
         "user": {
-          "user_id": "user_5e4d82ded83a",
-          "email": "test_user_20260212_112514@gmail.com",
+          "user_id": "user_e27e91d0d72e",
+          "email": "test_user_20260212_112534@gmail.com",
           "name": "Test User",
           "phone": "+237690000999",
           "picture": null,
           "is_owner": true,
-          "created_at": "2026-02-12T11:25:14.955770+00:00"
+          "created_at": "2026-02-12T11:25:34.596450+00:00"
         },
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl81ZTRkODJkZWQ4M2EiLCJleHAiOjE3NzE1MDAzMTR9.t_tDtMBlqggZ6gPT_F01qa_7OxSzdkefd-0dPgL58ro"
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl9lMjdlOTFkMGQ3MmUiLCJleHAiOjE3NzE1MDAzMzR9.ZnHwCQvZolvssHO3y5wz21VsA8YvlofHV247kG8fFl0"
       }
     },
     {
@@ -759,22 +855,22 @@
       "success": true,
       "message": "Status: 200",
       "response": {
-        "user_id": "user_5e4d82ded83a",
-        "email": "test_user_20260212_112514@gmail.com",
+        "user_id": "user_e27e91d0d72e",
+        "email": "test_user_20260212_112534@gmail.com",
         "name": "Test User",
         "phone": "+237690000999",
         "picture": null,
         "is_owner": true,
-        "created_at": "2026-02-12T11:25:14.955770+00:00"
+        "created_at": "2026-02-12T11:25:34.596450+00:00"
       }
     },
     {
       "test": "Create Apartment",
-      "success": false,
-      "message": "Status: 200 (Expected: 201)",
+      "success": true,
+      "message": "Status: 200",
       "response": {
-        "apartment_id": "apt_e03c9809b391",
-        "owner_id": "user_5e4d82ded83a",
+        "apartment_id": "apt_7fe1e805c244",
+        "owner_id": "user_e27e91d0d72e",
         "title": "Test Apartment by Testing Suite",
         "description": "This is a test apartment created by the testing suite",
         "location": "Test Location, Bonapriso",
@@ -794,73 +890,42 @@
         "is_available": true,
         "rating": 0.0,
         "reviews_count": 0,
-        "created_at": "2026-02-12T11:25:15.080970+00:00"
+        "created_at": "2026-02-12T11:25:34.706001+00:00"
       }
     },
     {
-      "test": "Get Apartments for ID Test",
+      "test": "Apartment Creation",
       "success": true,
-      "message": "Status: 200",
-      "response": [
-        {
-          "apartment_id": "apt_d162fb942119",
-          "owner_id": "system",
-          "title": "Appartement Moderne \u00e0 Bonapriso",
-          "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
-          "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
-          "city": "Douala",
-          "price_per_night": 35000.0,
-          "bedrooms": 2,
-          "bathrooms": 1,
-          "amenities": [
-            "WiFi",
-            "Climatisation",
-            "Parking",
-            "TV",
-            "Cuisine \u00e9quip\u00e9e"
-          ],
-          "images": [
-            "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
-            "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
-          ],
-          "whatsapp_number": "+237690000001",
-          "is_available": true,
-          "rating": 4.8,
-          "reviews_count": 24,
-          "created_at": "2026-02-12T11:17:16.990142+00:00"
-        }
-      ]
+      "message": "Apartment ID: apt_7fe1e805c244",
+      "response": null
     },
     {
       "test": "Get Specific Apartment",
       "success": true,
       "message": "Status: 200",
       "response": {
-        "apartment_id": "apt_d162fb942119",
-        "owner_id": "system",
-        "title": "Appartement Moderne \u00e0 Bonapriso",
-        "description": "Magnifique appartement meubl\u00e9 avec vue sur la ville. Climatisation, WiFi, parking s\u00e9curis\u00e9. Id\u00e9al pour s\u00e9jour d'affaires.",
-        "location": "Bonapriso, pr\u00e8s du Rond-Point Deido",
+        "apartment_id": "apt_7fe1e805c244",
+        "owner_id": "user_e27e91d0d72e",
+        "title": "Test Apartment by Testing Suite",
+        "description": "This is a test apartment created by the testing suite",
+        "location": "Test Location, Bonapriso",
         "city": "Douala",
-        "price_per_night": 35000.0,
+        "price_per_night": 25000.0,
         "bedrooms": 2,
         "bathrooms": 1,
         "amenities": [
           "WiFi",
           "Climatisation",
-          "Parking",
-          "TV",
-          "Cuisine \u00e9quip\u00e9e"
+          "Parking"
         ],
         "images": [
-          "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800",
-          "https://images.unsplash.com/photo-1653974123446-3eeff06fb6fb?w=800"
+          "https://images.unsplash.com/photo-1600494448644-50b41080adbd?w=800"
         ],
         "whatsapp_number": "+237690000001",
         "is_available": true,
-        "rating": 4.8,
-        "reviews_count": 24,
-        "created_at": "2026-02-12T11:17:16.990142+00:00"
+        "rating": 0.0,
+        "reviews_count": 0,
+        "created_at": "2026-02-12T11:25:34.706001+00:00"
       }
     },
     {
@@ -911,8 +976,8 @@
       "message": "Status: 200",
       "response": [
         {
-          "apartment_id": "apt_e03c9809b391",
-          "owner_id": "user_5e4d82ded83a",
+          "apartment_id": "apt_7fe1e805c244",
+          "owner_id": "user_e27e91d0d72e",
           "title": "Test Apartment by Testing Suite",
           "description": "This is a test apartment created by the testing suite",
           "location": "Test Location, Bonapriso",
@@ -932,7 +997,7 @@
           "is_available": true,
           "rating": 0.0,
           "reviews_count": 0,
-          "created_at": "2026-02-12T11:25:15.080970+00:00"
+          "created_at": "2026-02-12T11:25:34.706001+00:00"
         }
       ]
     },
@@ -972,12 +1037,12 @@
     },
     {
       "test": "Create Booking",
-      "success": false,
-      "message": "Status: 200 (Expected: 201)",
+      "success": true,
+      "message": "Status: 200",
       "response": {
-        "booking_id": "book_f0d086abf5a9",
+        "booking_id": "book_fba0ff59c6e0",
         "apartment_id": "apt_d162fb942119",
-        "user_id": "user_5e4d82ded83a",
+        "user_id": "user_e27e91d0d72e",
         "check_in": "2026-02-19",
         "check_out": "2026-02-22",
         "guests": 2,
@@ -985,7 +1050,7 @@
         "payment_method": "paypal",
         "payment_status": "pending",
         "status": "pending",
-        "created_at": "2026-02-12T11:25:15.335668+00:00"
+        "created_at": "2026-02-12T11:25:34.931573+00:00"
       }
     },
     {
@@ -994,9 +1059,9 @@
       "message": "Status: 200",
       "response": [
         {
-          "booking_id": "book_f0d086abf5a9",
+          "booking_id": "book_fba0ff59c6e0",
           "apartment_id": "apt_d162fb942119",
-          "user_id": "user_5e4d82ded83a",
+          "user_id": "user_e27e91d0d72e",
           "check_in": "2026-02-19",
           "check_out": "2026-02-22",
           "guests": 2,
@@ -1004,15 +1069,22 @@
           "payment_method": "paypal",
           "payment_status": "pending",
           "status": "pending",
-          "created_at": "2026-02-12T11:25:15.335668+00:00"
+          "created_at": "2026-02-12T11:25:34.931573+00:00"
         }
       ]
     },
     {
-      "test": "Payment Initiation",
-      "success": false,
-      "message": "No token or booking available - skipped",
-      "response": null
+      "test": "Initiate Payment - Orange Money",
+      "success": true,
+      "message": "Status: 200",
+      "response": {
+        "payment_id": "pay_cb2cd48a7583",
+        "method": "orange_money",
+        "reference": "APTCAM-D48A7583",
+        "amount": 105000,
+        "currency": "XAF",
+        "instructions": "Composez *126# puis s\u00e9lectionnez 'Paiement marchand'. Entrez le code: APTCAM-D48A7583 et le montant: 105000 XAF"
+      }
     }
   ]
 }
