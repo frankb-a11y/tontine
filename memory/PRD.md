@@ -1,94 +1,96 @@
-# ApartCam - PRD (Product Requirements Document)
+# ApartCam v2 - PRD (Product Requirements Document)
 
 ## Énoncé du Problème Original
-Solution de réservation d'appartements meublés au Cameroun, similaire à Booking.com. Permet aux propriétaires de mettre leurs appartements sur la plateforme, facilite la communication via WhatsApp, affiche la disponibilité quotidienne. Paiements par Orange Money ou PayPal. Import d'appartements via formulaire.
+Solution de réservation d'appartements meublés ET voitures au Cameroun. Permet aux propriétaires de mettre leurs biens sur la plateforme avec vérification KYC. Paiements par Orange Money ou PayPal avec commission 10%.
 
 ## User Personas
 
-### 1. Locataire (Client)
-- Cherche un appartement meublé au Cameroun
-- Veut réserver facilement et payer avec Orange Money ou PayPal
-- Communique directement avec le propriétaire via WhatsApp
-- Age: 25-50 ans, urbain
+### 1. Client
+- Cherche appartement/voiture au Cameroun
+- Réserve et paie via Orange Money/PayPal
+- Communique via WhatsApp
 
-### 2. Propriétaire
-- Possède un ou plusieurs appartements meublés
-- Veut gérer ses annonces et disponibilités
-- Reçoit des réservations et paiements
-- Communique avec les clients via WhatsApp
+### 2. Propriétaire (Owner)
+- Possède appartements ET/OU voitures
+- Gère annonces et disponibilités
+- Reçoit 90% du paiement (commission 10%)
+- Doit vérifier son identité (KYC)
 
-## Core Requirements (Implémentés)
+### 3. Admin
+- Valide les vérifications KYC
+- Gère les utilisateurs et leurs rôles
+- Consulte les statistiques et commissions
 
-### Backend (FastAPI)
-- [x] API RESTful avec préfixe /api
-- [x] MongoDB pour stockage des données
-- [x] Authentification JWT + Google OAuth (Emergent Auth)
-- [x] CRUD Appartements
-- [x] Système de réservation
-- [x] Gestion de disponibilité (calendrier)
-- [x] Paiements Orange Money (instructions) + PayPal (SDK)
+## Core Requirements (Implémentés v2)
 
-### Frontend (React)
-- [x] Page d'accueil avec recherche et appartements populaires
-- [x] Liste des appartements avec filtres (ville, prix, chambres)
-- [x] Page détail appartement avec galerie, calendrier, WhatsApp
-- [x] Authentification (inscription, connexion, Google OAuth)
-- [x] Dashboard propriétaire (CRUD appartements, réservations)
-- [x] Flux de réservation et paiement
-- [x] Profil utilisateur avec historique des réservations
+### Backend (FastAPI) - 100% fonctionnel
+- [x] API RESTful - 43 endpoints
+- [x] MongoDB pour stockage
+- [x] Auth JWT + Google OAuth
+- [x] CRUD Appartements + Voitures
+- [x] Système de réservation unifié
+- [x] Commission 10% automatique
+- [x] Réductions voitures multi-jours (3j:-10%, 7j:-20%, 30j:-30%)
+- [x] KYC avec upload documents (carte ID + selfie)
+- [x] Panel admin avec validation KYC
+
+### Frontend (React) - 85% fonctionnel
+- [x] Page d'accueil avec appartements ET voitures
+- [x] Pages listing avec filtres (appartements/voitures)
+- [x] Pages détail avec calendrier, WhatsApp
+- [x] Option "avec chauffeur" pour voitures
+- [x] Inscription avec choix Client/Propriétaire
+- [x] Dashboard propriétaire (gérer biens)
+- [x] Dashboard admin (KYC, stats, users)
+- [x] Page KYC pour soumettre documents
+- [x] Flux de paiement complet
 
 ## What's Been Implemented - 12 Février 2026
 
-### Phase 1 - MVP ✅
-- Backend API complet (22 endpoints, 100% fonctionnel)
-- Frontend UI complet avec design "Modern African Minimalist"
-- Base de données seedée avec 6 appartements exemples
-- Intégrations:
-  - PayPal SDK (mode test)
-  - Orange Money (instructions MOCKED - nécessite compte marchand)
-  - WhatsApp click-to-chat
-  - Google OAuth via Emergent Auth
+### Phase 2 - v2.0 ✅
+- Location de voitures avec/sans chauffeur
+- Système de rôles (Client, Owner, Admin)
+- KYC vérification (carte ID + selfie, validation manuelle)
+- Commission 10% sur toutes les réservations
+- Réductions longue durée pour voitures
+- Dashboard admin complet
+
+### Integrations
+- PayPal SDK (mode test)
+- Orange Money (instructions - **MOCKED**)
+- WhatsApp click-to-chat
+- Google OAuth via Emergent Auth
 
 ## Prioritized Backlog
 
-### P0 - Critique (Next Sprint)
-- [ ] Intégration réelle Orange Money API (nécessite compte marchand Orange)
-- [ ] Configuration PayPal production avec clés réelles
-- [ ] Upload d'images réelles (actuellement URLs)
+### P0 - Critique
+- [ ] Intégration réelle Orange Money API
+- [ ] Configuration PayPal production
+- [ ] Upload images vers cloud storage
 
 ### P1 - Important
 - [ ] Système de notation et avis
-- [ ] Notifications email de réservation
-- [ ] Recherche avancée (amenités, dates disponibles)
-- [ ] Carte interactive pour localisation
+- [ ] Notifications email/SMS
+- [ ] Intégration KYC automatisé (Onfido)
+- [ ] Carte interactive
 
 ### P2 - Nice to Have
-- [ ] Application mobile (React Native)
-- [ ] Mode hors ligne
-- [ ] Multi-langue (Français/Anglais)
-- [ ] Vérification d'identité propriétaires
-- [ ] Système de messagerie interne
+- [ ] Application mobile
+- [ ] Multi-langue (FR/EN)
+- [ ] Chat interne
 
-## Technical Architecture
+## Technical Notes
 
-```
-/app
-├── backend/
-│   ├── server.py          # FastAPI main (all routes)
-│   ├── requirements.txt   # Python dependencies
-│   └── .env               # MONGO_URL, DB_NAME, JWT_SECRET
-├── frontend/
-│   ├── src/
-│   │   ├── App.js         # Main app with auth context
-│   │   ├── pages/         # All page components
-│   │   └── components/    # Reusable components
-│   └── .env               # REACT_APP_BACKEND_URL
-└── memory/
-    └── PRD.md             # This file
-```
+### Admin Access
+- Email: admin@apartcam.cm
+- Password: admin123
 
-## Next Action Items
-1. Obtenir compte marchand Orange Money pour intégration réelle
-2. Configurer clés PayPal production
-3. Implémenter upload d'images vers stockage cloud
-4. Ajouter système de notation après séjour
+### Commission Model
+- 10% prélevé sur chaque réservation confirmée
+- Propriétaire reçoit 90% du montant total
+- Commission visible dans dashboard admin
+
+### Car Discounts
+- 3+ jours: 10% réduction
+- 7+ jours: 20% réduction
+- 30+ jours: 30% réduction
