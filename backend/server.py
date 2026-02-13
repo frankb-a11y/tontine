@@ -2661,6 +2661,644 @@ async def get_platform_stats(user: dict = Depends(get_current_user)):
     }
 
 
+# ============ MODULE 7: VOTING SYSTEM (ELECTIONS BUREAU) ============
+
+class VoteCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    vote_type: Literal["bureau_election", "decision", "loan_approval"] = "bureau_election"
+    position: Optional[str] = None  # For bureau_election: president, treasurer, secretary
+    candidates: Optional[List[str]] = None  # List of user_ids
+    options: Optional[List[str]] = None  # For decision votes: option labels
+    duration_hours: int = 72  # Default 3 days
+
+class CastVote(BaseModel):
+    choice: str  # user_id for elections, option text for decisions
+
+
+@api_router.post("/tontine/{tontine_id}/votes/create")
+async def create_vote(tontine_id: str, vote: VoteCreate, user: dict = Depends(get_current_user)):
+    """Create a new vote/election in the tontine."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member or member.get("role") != "organizer":
+        raise HTTPException(status_code=403, detail="Seul l'organisateur peut créer un vote")
+
+    tontine = await db.tontines.find_one({"tontine_id": tontine_id}, {"_id": 0})
+    if not tontine:
+        raise HTTPException(status_code=404, detail="Tontine introuvable")
+
+    # Build candidates/options
+    if vote.vote_type == "bureau_election":
+        if not vote.position:
+            raise HTTPException(status_code=400, detail="Position requise pour une élection")
+        # All active members are candidates by default
+        if not vote.candidates:
+            members = await db.tontine_members.find(
+                {"tontine_id": tontine_id, "status": "active"}, {"_id": 0, "user_id": 1, "name": 1}
+            ).to_list(100)
+            vote.candidates = [m["user_id"] for m in members]
+
+    vote_doc = {
+        "vote_id": f"vote_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "created_by": user["user_id"],
+        "title": vote.title,
+        "description": vote.description,
+        "vote_type": vote.vote_type,
+        "position": vote.position,
+        "candidates": vote.candidates,
+        "options": vote.options or [],
+        "duration_hours": vote.duration_hours,
+        "status": "open",
+        "votes": {},  # {user_id: choice}
+        "results": {},
+        "winner": None,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "closes_at": (datetime.now(timezone.utc) + timedelta(hours=vote.duration_hours)).isoformat()
+    }
+    await db.tontine_votes.insert_one(vote_doc)
+    vote_doc.pop("_id", None)
+
+    # Notify via chat
+    await db.messages.insert_one({
+        "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "sender_id": "system",
+        "sender_name": "Système",
+        "content": f"📊 Nouveau vote: {vote.title} — Votez avant {vote.duration_hours}h!",
+        "type": "group",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+    return vote_doc
+
+
+@api_router.post("/tontine/{tontine_id}/votes/{vote_id}/cast")
+async def cast_vote(tontine_id: str, vote_id: str, ballot: CastVote, user: dict = Depends(get_current_user)):
+    """Cast a vote."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    vote_doc = await db.tontine_votes.find_one({"vote_id": vote_id, "tontine_id": tontine_id})
+    if not vote_doc:
+        raise HTTPException(status_code=404, detail="Vote introuvable")
+    if vote_doc["status"] != "open":
+        raise HTTPException(status_code=400, detail="Ce vote est fermé")
+    if datetime.fromisoformat(vote_doc["closes_at"]) < datetime.now(timezone.utc):
+        raise HTTPException(status_code=400, detail="Le délai de vote est expiré")
+    if user["user_id"] in vote_doc.get("votes", {}):
+        raise HTTPException(status_code=400, detail="Vous avez déjà voté")
+
+    # Validate choice
+    if vote_doc["vote_type"] == "bureau_election":
+        if ballot.choice not in vote_doc.get("candidates", []):
+            raise HTTPException(status_code=400, detail="Candidat invalide")
+    elif vote_doc["vote_type"] == "decision":
+        if ballot.choice not in vote_doc.get("options", []):
+            raise HTTPException(status_code=400, detail="Option invalide")
+
+    await db.tontine_votes.update_one(
+        {"vote_id": vote_id},
+        {"$set": {f"votes.{user['user_id']}": ballot.choice}}
+    )
+
+    return {"message": "Vote enregistré", "choice": ballot.choice}
+
+
+@api_router.post("/tontine/{tontine_id}/votes/{vote_id}/close")
+async def close_vote(tontine_id: str, vote_id: str, user: dict = Depends(get_current_user)):
+    """Close a vote and compute results."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member or member.get("role") != "organizer":
+        raise HTTPException(status_code=403, detail="Seul l'organisateur peut clôturer le vote")
+
+    vote_doc = await db.tontine_votes.find_one({"vote_id": vote_id, "tontine_id": tontine_id})
+    if not vote_doc:
+        raise HTTPException(status_code=404, detail="Vote introuvable")
+    if vote_doc["status"] != "open":
+        raise HTTPException(status_code=400, detail="Vote déjà fermé")
+
+    # Tally results
+    votes = vote_doc.get("votes", {})
+    tally = {}
+    for voter_id, choice in votes.items():
+        tally[choice] = tally.get(choice, 0) + 1
+
+    winner = max(tally, key=tally.get) if tally else None
+
+    await db.tontine_votes.update_one(
+        {"vote_id": vote_id},
+        {"$set": {
+            "status": "closed",
+            "results": tally,
+            "winner": winner,
+            "closed_at": datetime.now(timezone.utc).isoformat()
+        }}
+    )
+
+    # If bureau election, update member role
+    if vote_doc["vote_type"] == "bureau_election" and winner and vote_doc.get("position"):
+        position = vote_doc["position"]
+        # Remove old position holder
+        await db.tontine_members.update_many(
+            {"tontine_id": tontine_id, f"bureau_position": position},
+            {"$unset": {"bureau_position": ""}}
+        )
+        # Assign new position
+        await db.tontine_members.update_one(
+            {"tontine_id": tontine_id, "user_id": winner},
+            {"$set": {"bureau_position": position}}
+        )
+
+    # Notify
+    winner_name = winner
+    if vote_doc["vote_type"] == "bureau_election" and winner:
+        winner_member = await db.tontine_members.find_one(
+            {"tontine_id": tontine_id, "user_id": winner}, {"_id": 0, "name": 1}
+        )
+        if winner_member:
+            winner_name = winner_member["name"]
+
+    await db.messages.insert_one({
+        "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "sender_id": "system",
+        "sender_name": "Système",
+        "content": f"📊 Vote terminé: {vote_doc['title']} — Résultat: {winner_name} ({tally.get(winner, 0)} voix)",
+        "type": "group",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+    return {"message": "Vote clôturé", "results": tally, "winner": winner}
+
+
+@api_router.get("/tontine/{tontine_id}/votes")
+async def get_votes(tontine_id: str, user: dict = Depends(get_current_user)):
+    """Get all votes for a tontine."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    votes = await db.tontine_votes.find(
+        {"tontine_id": tontine_id}, {"_id": 0}
+    ).sort("created_at", -1).to_list(100)
+
+    # Enrich with candidate names
+    for v in votes:
+        if v.get("candidates"):
+            candidate_names = {}
+            for cid in v["candidates"]:
+                m = await db.tontine_members.find_one(
+                    {"tontine_id": tontine_id, "user_id": cid}, {"_id": 0, "name": 1}
+                )
+                candidate_names[cid] = m["name"] if m else cid
+            v["candidate_names"] = candidate_names
+        v["my_vote"] = v.get("votes", {}).get(user["user_id"])
+        v["total_votes"] = len(v.get("votes", {}))
+        # Hide individual votes for privacy
+        v.pop("votes", None)
+
+    return votes
+
+
+@api_router.get("/tontine/{tontine_id}/bureau")
+async def get_bureau(tontine_id: str, user: dict = Depends(get_current_user)):
+    """Get current bureau members."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    bureau_members = await db.tontine_members.find(
+        {"tontine_id": tontine_id, "bureau_position": {"$exists": True}},
+        {"_id": 0, "user_id": 1, "name": 1, "bureau_position": 1}
+    ).to_list(20)
+
+    return bureau_members
+
+
+# ============ MODULE 8: MEETING REPORTS ============
+
+class MeetingCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    scheduled_at: str  # ISO datetime
+    meeting_type: Literal["in_person", "video"] = "video"
+    video_link: Optional[str] = None  # Zoom, Google Meet, etc.
+
+class MeetingReport(BaseModel):
+    summary: str
+    decisions: Optional[List[str]] = None
+    attendees: Optional[List[str]] = None  # user_ids
+    next_steps: Optional[List[str]] = None
+    recording_link: Optional[str] = None
+
+
+@api_router.post("/tontine/{tontine_id}/meetings/create")
+async def create_meeting(tontine_id: str, meeting: MeetingCreate, user: dict = Depends(get_current_user)):
+    """Schedule a new meeting."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member or member.get("role") != "organizer":
+        raise HTTPException(status_code=403, detail="Seul l'organisateur peut planifier une réunion")
+
+    meeting_doc = {
+        "meeting_id": f"meet_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "created_by": user["user_id"],
+        "title": meeting.title,
+        "description": meeting.description,
+        "scheduled_at": meeting.scheduled_at,
+        "meeting_type": meeting.meeting_type,
+        "video_link": meeting.video_link,
+        "status": "scheduled",
+        "report": None,
+        "attendees_confirmed": [],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.tontine_meetings.insert_one(meeting_doc)
+    meeting_doc.pop("_id", None)
+
+    # Notify
+    type_label = "vidéo-conférence" if meeting.meeting_type == "video" else "présentielle"
+    await db.messages.insert_one({
+        "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "sender_id": "system",
+        "sender_name": "Système",
+        "content": f"📅 Réunion {type_label} planifiée: {meeting.title} — {meeting.scheduled_at[:10]}",
+        "type": "group",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+    return meeting_doc
+
+
+@api_router.post("/tontine/{tontine_id}/meetings/{meeting_id}/confirm-attendance")
+async def confirm_meeting_attendance(tontine_id: str, meeting_id: str, user: dict = Depends(get_current_user)):
+    """Confirm attendance for a meeting."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    meeting = await db.tontine_meetings.find_one({"meeting_id": meeting_id, "tontine_id": tontine_id})
+    if not meeting:
+        raise HTTPException(status_code=404, detail="Réunion introuvable")
+
+    if user["user_id"] not in meeting.get("attendees_confirmed", []):
+        await db.tontine_meetings.update_one(
+            {"meeting_id": meeting_id},
+            {"$addToSet": {"attendees_confirmed": user["user_id"]}}
+        )
+
+    return {"message": "Présence confirmée"}
+
+
+@api_router.post("/tontine/{tontine_id}/meetings/{meeting_id}/report")
+async def submit_meeting_report(tontine_id: str, meeting_id: str, report: MeetingReport, user: dict = Depends(get_current_user)):
+    """Submit a meeting report/minutes."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member or member.get("role") != "organizer":
+        raise HTTPException(status_code=403, detail="Seul l'organisateur peut soumettre le rapport")
+
+    meeting = await db.tontine_meetings.find_one({"meeting_id": meeting_id, "tontine_id": tontine_id})
+    if not meeting:
+        raise HTTPException(status_code=404, detail="Réunion introuvable")
+
+    report_doc = {
+        "summary": report.summary,
+        "decisions": report.decisions or [],
+        "attendees": report.attendees or meeting.get("attendees_confirmed", []),
+        "next_steps": report.next_steps or [],
+        "recording_link": report.recording_link,
+        "submitted_at": datetime.now(timezone.utc).isoformat(),
+        "submitted_by": user["user_id"]
+    }
+
+    await db.tontine_meetings.update_one(
+        {"meeting_id": meeting_id},
+        {"$set": {"report": report_doc, "status": "completed"}}
+    )
+
+    # Notify
+    await db.messages.insert_one({
+        "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "sender_id": "system",
+        "sender_name": "Système",
+        "content": f"📝 Compte rendu disponible: {meeting['title']}",
+        "type": "group",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+    return {"message": "Rapport soumis", "report": report_doc}
+
+
+@api_router.get("/tontine/{tontine_id}/meetings")
+async def get_meetings(tontine_id: str, user: dict = Depends(get_current_user)):
+    """Get all meetings for a tontine."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    meetings = await db.tontine_meetings.find(
+        {"tontine_id": tontine_id}, {"_id": 0}
+    ).sort("scheduled_at", -1).to_list(100)
+
+    # Enrich with attendee names
+    for meeting in meetings:
+        confirmed_names = []
+        for uid in meeting.get("attendees_confirmed", []):
+            m = await db.tontine_members.find_one(
+                {"tontine_id": tontine_id, "user_id": uid}, {"_id": 0, "name": 1}
+            )
+            if m:
+                confirmed_names.append(m["name"])
+        meeting["attendee_names"] = confirmed_names
+        meeting["my_confirmed"] = user["user_id"] in meeting.get("attendees_confirmed", [])
+
+    return meetings
+
+
+@api_router.get("/tontine/{tontine_id}/meetings/{meeting_id}")
+async def get_meeting_detail(tontine_id: str, meeting_id: str, user: dict = Depends(get_current_user)):
+    """Get a single meeting with full report."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    meeting = await db.tontine_meetings.find_one(
+        {"meeting_id": meeting_id, "tontine_id": tontine_id}, {"_id": 0}
+    )
+    if not meeting:
+        raise HTTPException(status_code=404, detail="Réunion introuvable")
+
+    # Enrich attendee names
+    confirmed_names = []
+    for uid in meeting.get("attendees_confirmed", []):
+        m = await db.tontine_members.find_one(
+            {"tontine_id": tontine_id, "user_id": uid}, {"_id": 0, "name": 1}
+        )
+        if m:
+            confirmed_names.append({"user_id": uid, "name": m["name"]})
+    meeting["attendee_details"] = confirmed_names
+
+    return meeting
+
+
+# ============ MODULE 9: LOANS SYSTEM (EMPRUNTS) ============
+
+class LoanRequest(BaseModel):
+    amount: float
+    reason: str
+    repayment_cycles: int = 3  # How many cycles to repay
+
+class LoanVote(BaseModel):
+    approved: bool
+    comment: Optional[str] = None
+
+
+@api_router.post("/tontine/{tontine_id}/loans/request")
+async def request_loan(tontine_id: str, loan: LoanRequest, user: dict = Depends(get_current_user)):
+    """Request a loan from the tontine fund."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    tontine = await db.tontines.find_one({"tontine_id": tontine_id}, {"_id": 0})
+    if not tontine:
+        raise HTTPException(status_code=404, detail="Tontine introuvable")
+
+    # Check TontineScore — minimum 400 to request loans
+    score = await db.tontine_scores.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    user_score = score["score"] if score else TONTINE_SCORE_INITIAL
+    if user_score < 400:
+        raise HTTPException(status_code=403, detail=f"TontineScore insuffisant ({user_score}/400 minimum)")
+
+    # Max loan = contribution_amount × repayment_cycles
+    max_loan = tontine["contribution_amount"] * loan.repayment_cycles
+    if loan.amount > max_loan:
+        raise HTTPException(status_code=400, detail=f"Montant max: {max_loan} XAF ({loan.repayment_cycles} cycles)")
+
+    # Check no existing active loan
+    existing = await db.tontine_loans.find_one(
+        {"tontine_id": tontine_id, "borrower_id": user["user_id"], "status": {"$in": ["pending", "approved", "active"]}},
+        {"_id": 0}
+    )
+    if existing:
+        raise HTTPException(status_code=400, detail="Vous avez déjà un emprunt en cours")
+
+    # Count active members for voting
+    active_members = await db.tontine_members.count_documents(
+        {"tontine_id": tontine_id, "status": "active"}
+    )
+
+    loan_doc = {
+        "loan_id": f"loan_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "borrower_id": user["user_id"],
+        "borrower_name": user.get("name", ""),
+        "amount": loan.amount,
+        "reason": loan.reason,
+        "repayment_cycles": loan.repayment_cycles,
+        "repayment_per_cycle": round(loan.amount / loan.repayment_cycles, 2),
+        "total_repaid": 0,
+        "remaining": loan.amount,
+        "interest_rate": 0.05,  # 5% interest
+        "total_with_interest": round(loan.amount * 1.05, 2),
+        "status": "pending",  # pending → approved → active → repaid / denied
+        "votes": {},  # {user_id: {approved: bool, comment: str}}
+        "votes_needed": max(1, active_members // 2 + 1),  # Majority
+        "borrower_score": user_score,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.tontine_loans.insert_one(loan_doc)
+    loan_doc.pop("_id", None)
+
+    # Notify
+    await db.messages.insert_one({
+        "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+        "tontine_id": tontine_id,
+        "sender_id": "system",
+        "sender_name": "Système",
+        "content": f"💰 Demande d'emprunt: {user.get('name', '')} demande {loan.amount} XAF — Votez!",
+        "type": "group",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+    return loan_doc
+
+
+@api_router.post("/tontine/{tontine_id}/loans/{loan_id}/vote")
+async def vote_loan(tontine_id: str, loan_id: str, vote: LoanVote, user: dict = Depends(get_current_user)):
+    """Vote to approve or deny a loan request."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    loan = await db.tontine_loans.find_one({"loan_id": loan_id, "tontine_id": tontine_id})
+    if not loan:
+        raise HTTPException(status_code=404, detail="Emprunt introuvable")
+    if loan["status"] != "pending":
+        raise HTTPException(status_code=400, detail="Cet emprunt n'est plus en attente")
+    if loan["borrower_id"] == user["user_id"]:
+        raise HTTPException(status_code=400, detail="Vous ne pouvez pas voter pour votre propre emprunt")
+    if user["user_id"] in loan.get("votes", {}):
+        raise HTTPException(status_code=400, detail="Vous avez déjà voté")
+
+    vote_data = {"approved": vote.approved, "comment": vote.comment}
+    await db.tontine_loans.update_one(
+        {"loan_id": loan_id},
+        {"$set": {f"votes.{user['user_id']}": vote_data}}
+    )
+
+    # Check if enough votes to decide
+    updated = await db.tontine_loans.find_one({"loan_id": loan_id})
+    all_votes = updated.get("votes", {})
+    approvals = sum(1 for v in all_votes.values() if v["approved"])
+    rejections = sum(1 for v in all_votes.values() if not v["approved"])
+    needed = updated["votes_needed"]
+
+    status_update = None
+    if approvals >= needed:
+        status_update = "approved"
+        # Also activate the loan
+        await db.tontine_loans.update_one(
+            {"loan_id": loan_id},
+            {"$set": {"status": "active", "approved_at": datetime.now(timezone.utc).isoformat()}}
+        )
+        await db.messages.insert_one({
+            "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+            "tontine_id": tontine_id,
+            "sender_id": "system",
+            "sender_name": "Système",
+            "content": f"✅ Emprunt approuvé: {updated['borrower_name']} — {updated['amount']} XAF",
+            "type": "group",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        })
+    elif rejections >= needed:
+        status_update = "denied"
+        await db.tontine_loans.update_one(
+            {"loan_id": loan_id},
+            {"$set": {"status": "denied", "denied_at": datetime.now(timezone.utc).isoformat()}}
+        )
+        await db.messages.insert_one({
+            "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+            "tontine_id": tontine_id,
+            "sender_id": "system",
+            "sender_name": "Système",
+            "content": f"❌ Emprunt refusé: {updated['borrower_name']}",
+            "type": "group",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        })
+
+    return {
+        "message": "Vote enregistré",
+        "approved": vote.approved,
+        "current_approvals": approvals,
+        "current_rejections": rejections,
+        "votes_needed": needed,
+        "loan_status": status_update or "pending"
+    }
+
+
+@api_router.post("/tontine/{tontine_id}/loans/{loan_id}/repay")
+async def repay_loan(tontine_id: str, loan_id: str, user: dict = Depends(get_current_user)):
+    """Record a loan repayment (one cycle's worth)."""
+    loan = await db.tontine_loans.find_one({"loan_id": loan_id, "tontine_id": tontine_id})
+    if not loan:
+        raise HTTPException(status_code=404, detail="Emprunt introuvable")
+    if loan["borrower_id"] != user["user_id"]:
+        raise HTTPException(status_code=403, detail="Ce n'est pas votre emprunt")
+    if loan["status"] != "active":
+        raise HTTPException(status_code=400, detail="Emprunt non actif")
+
+    repayment = loan["repayment_per_cycle"]
+    new_total = loan["total_repaid"] + repayment
+    new_remaining = loan["total_with_interest"] - new_total
+
+    update = {
+        "total_repaid": new_total,
+        "remaining": max(0, new_remaining)
+    }
+    if new_remaining <= 0:
+        update["status"] = "repaid"
+        update["repaid_at"] = datetime.now(timezone.utc).isoformat()
+        # Bonus score for completing repayment
+        await _update_score(user["user_id"], 20, "loan_repaid")
+
+    await db.tontine_loans.update_one({"loan_id": loan_id}, {"$set": update})
+
+    if new_remaining <= 0:
+        await db.messages.insert_one({
+            "message_id": f"msg_{uuid.uuid4().hex[:12]}",
+            "tontine_id": tontine_id,
+            "sender_id": "system",
+            "sender_name": "Système",
+            "content": f"💰 Emprunt remboursé: {loan['borrower_name']} a fini de rembourser {loan['amount']} XAF",
+            "type": "group",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        })
+
+    return {
+        "message": "Remboursement enregistré",
+        "repayment": repayment,
+        "total_repaid": new_total,
+        "remaining": max(0, new_remaining),
+        "status": update.get("status", "active")
+    }
+
+
+@api_router.get("/tontine/{tontine_id}/loans")
+async def get_loans(tontine_id: str, user: dict = Depends(get_current_user)):
+    """Get all loans for a tontine."""
+    member = await db.tontine_members.find_one(
+        {"tontine_id": tontine_id, "user_id": user["user_id"], "status": "active"}, {"_id": 0}
+    )
+    if not member:
+        raise HTTPException(status_code=403, detail="Non membre")
+
+    loans = await db.tontine_loans.find(
+        {"tontine_id": tontine_id}, {"_id": 0}
+    ).sort("created_at", -1).to_list(100)
+
+    for loan in loans:
+        loan["my_vote"] = loan.get("votes", {}).get(user["user_id"])
+        total_votes = len(loan.get("votes", {}))
+        approvals = sum(1 for v in loan.get("votes", {}).values() if v.get("approved"))
+        loan["approval_count"] = approvals
+        loan["rejection_count"] = total_votes - approvals
+        loan["total_votes"] = total_votes
+        loan["is_mine"] = loan["borrower_id"] == user["user_id"]
+        # Hide individual votes
+        loan.pop("votes", None)
+
+    return loans
+
+
 # Root endpoint
 @api_router.get("/")
 async def root():
