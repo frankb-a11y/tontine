@@ -19,6 +19,8 @@ import { BookingPage } from "./pages/BookingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { KYCPage } from "./pages/KYCPage";
 import { WhatsAppBookingPage } from "./pages/WhatsAppBookingPage";
+import { TontinePage } from "./pages/TontinePage";
+import { TontineDetailPage } from "./pages/TontineDetailPage";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
@@ -206,6 +208,9 @@ const AppRouter = () => {
       <Route path="/booking/:type/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/kyc" element={<ProtectedRoute><KYCPage /></ProtectedRoute>} />
+      <Route path="/tontine" element={<ProtectedRoute><TontinePage /></ProtectedRoute>} />
+      <Route path="/tontine/:tontineId" element={<ProtectedRoute><TontineDetailPage /></ProtectedRoute>} />
+      <Route path="/tontine/join/:inviteCode" element={<ProtectedRoute><TontinePage /></ProtectedRoute>} />
       <Route path="/whatsapp-booking" element={<WhatsAppBookingPage />} />
     </Routes>
   );

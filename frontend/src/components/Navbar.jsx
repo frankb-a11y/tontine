@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Badge } from "./ui/badge";
-import { Home, User, LogOut, Menu, X, LayoutDashboard, Car, Building, ShieldCheck } from "lucide-react";
+import { Home, User, LogOut, Menu, X, LayoutDashboard, Car, Building, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 
 export const Navbar = () => {
@@ -55,14 +55,24 @@ export const Navbar = () => {
               <Building className="w-4 h-4" />
               Appartements
             </Link>
-            <Link 
-              to="/cars" 
+            <Link
+              to="/cars"
               className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
               data-testid="nav-cars"
             >
               <Car className="w-4 h-4" />
               Voitures
             </Link>
+            {user && (
+              <Link
+                to="/tontine"
+                className="text-stone-600 hover:text-[#D97757] font-medium transition-colors flex items-center gap-1"
+                data-testid="nav-tontine"
+              >
+                <Users className="w-4 h-4" />
+                Tontines
+              </Link>
+            )}
             {user?.role === "owner" && (
               <Link 
                 to="/dashboard" 
@@ -109,6 +119,10 @@ export const Navbar = () => {
                   <DropdownMenuItem onClick={() => navigate('/profile')} data-testid="menu-profile">
                     <User className="mr-2 h-4 w-4" />
                     Mon Profil
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/tontine')} data-testid="menu-tontine">
+                    <Users className="mr-2 h-4 w-4" />
+                    Mes Tontines
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate('/dashboard')} data-testid="menu-dashboard">
                     <LayoutDashboard className="mr-2 h-4 w-4" />
@@ -184,8 +198,16 @@ export const Navbar = () => {
               </Link>
               {user ? (
                 <>
-                  <Link 
-                    to="/dashboard" 
+                  <Link
+                    to="/tontine"
+                    className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <Users className="w-4 h-4" />
+                    Tontines
+                  </Link>
+                  <Link
+                    to="/dashboard"
                     className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
                   >
