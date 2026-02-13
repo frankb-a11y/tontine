@@ -1,0 +1,4 @@
+/* Toast customization */
+[data-sonner-toaster] [data-sonner-toast] {
+  border-radius: 12px;
+}
