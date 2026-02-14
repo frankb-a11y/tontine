@@ -10,15 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { toast } from "sonner";
 import {
   Users,
-  Building,
-  Car,
-  Calendar,
   CreditCard,
   ShieldCheck,
   Loader2,
   CheckCircle,
   XCircle,
-  Eye
+  Eye,
+  TrendingUp
 } from "lucide-react";
 
 export const AdminDashboard = () => {
@@ -134,13 +132,13 @@ export const AdminDashboard = () => {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-stone-900 font-['Outfit'] flex items-center gap-3">
             <ShieldCheck className="w-8 h-8 text-[#D97757]" />
-            Administration
+            Administration TontineCam
           </h1>
           <p className="text-stone-500">Gérez les utilisateurs, vérifications KYC et statistiques</p>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
           <Card className="rounded-xl border-stone-200">
             <CardContent className="p-4 text-center">
               <Users className="w-6 h-6 mx-auto text-[#1A4D2E] mb-2" />
@@ -150,37 +148,23 @@ export const AdminDashboard = () => {
           </Card>
           <Card className="rounded-xl border-stone-200">
             <CardContent className="p-4 text-center">
-              <Users className="w-6 h-6 mx-auto text-[#D97757] mb-2" />
-              <p className="text-2xl font-bold text-stone-900">{stats?.total_owners || 0}</p>
-              <p className="text-xs text-stone-500">Propriétaires</p>
+              <Users className="w-6 h-6 mx-auto text-blue-600 mb-2" />
+              <p className="text-2xl font-bold text-stone-900">{stats?.total_tontine_groups || 0}</p>
+              <p className="text-xs text-stone-500">Groupes Tontine</p>
             </CardContent>
           </Card>
           <Card className="rounded-xl border-stone-200">
             <CardContent className="p-4 text-center">
-              <Building className="w-6 h-6 mx-auto text-blue-600 mb-2" />
-              <p className="text-2xl font-bold text-stone-900">{stats?.total_apartments || 0}</p>
-              <p className="text-xs text-stone-500">Appartements</p>
+              <CreditCard className="w-6 h-6 mx-auto text-green-600 mb-2" />
+              <p className="text-2xl font-bold text-stone-900">{formatPrice(stats?.total_contributions || 0)}</p>
+              <p className="text-xs text-stone-500">Cotisations XAF</p>
             </CardContent>
           </Card>
           <Card className="rounded-xl border-stone-200">
             <CardContent className="p-4 text-center">
-              <Car className="w-6 h-6 mx-auto text-purple-600 mb-2" />
-              <p className="text-2xl font-bold text-stone-900">{stats?.total_cars || 0}</p>
-              <p className="text-xs text-stone-500">Voitures</p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-xl border-stone-200">
-            <CardContent className="p-4 text-center">
-              <Calendar className="w-6 h-6 mx-auto text-green-600 mb-2" />
-              <p className="text-2xl font-bold text-stone-900">{stats?.total_bookings || 0}</p>
-              <p className="text-xs text-stone-500">Réservations</p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-xl border-stone-200">
-            <CardContent className="p-4 text-center">
-              <CreditCard className="w-6 h-6 mx-auto text-yellow-600 mb-2" />
-              <p className="text-2xl font-bold text-stone-900">{formatPrice(stats?.total_commissions || 0)}</p>
-              <p className="text-xs text-stone-500">Commissions XAF</p>
+              <TrendingUp className="w-6 h-6 mx-auto text-purple-600 mb-2" />
+              <p className="text-2xl font-bold text-stone-900">{stats?.avg_tontine_score || 500}</p>
+              <p className="text-xs text-stone-500">Score moyen</p>
             </CardContent>
           </Card>
           <Card className="rounded-xl border-stone-200 bg-yellow-50">
@@ -278,8 +262,7 @@ export const AdminDashboard = () => {
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="client">Client</SelectItem>
-                                <SelectItem value="owner">Owner</SelectItem>
+                                <SelectItem value="client">Membre</SelectItem>
                                 <SelectItem value="admin">Admin</SelectItem>
                               </SelectContent>
                             </Select>

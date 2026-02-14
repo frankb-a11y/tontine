@@ -7,7 +7,7 @@ import { Label } from "../components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Mail, Lock, Building, MessageCircle, Phone } from "lucide-react";
+import { Loader2, Mail, Lock, Users, MessageCircle, Phone } from "lucide-react";
 import axios from "axios";
 import { API } from "../App";
 
@@ -21,7 +21,7 @@ export const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!identifier || !password) {
       toast.error(authMethod === "whatsapp" ? "Veuillez entrer votre numéro WhatsApp et mot de passe" : "Veuillez entrer votre email et mot de passe");
       return;
@@ -34,12 +34,12 @@ export const LoginPage = () => {
         identifier: identifier,
         password: password
       }, { withCredentials: true });
-      
+
       setToken(response.data.token);
       localStorage.setItem("token", response.data.token);
       setUser(response.data.user);
       toast.success("Connexion réussie!");
-      navigate("/dashboard");
+      navigate("/tontine");
     } catch (error) {
       toast.error(error.response?.data?.detail || "Erreur de connexion");
     } finally {
@@ -53,11 +53,11 @@ export const LoginPage = () => {
         <Card className="rounded-3xl border-stone-200 shadow-xl">
           <CardHeader className="text-center pb-2">
             <div className="w-14 h-14 rounded-2xl bg-[#1A4D2E] flex items-center justify-center mx-auto mb-4">
-              <Building className="w-7 h-7 text-white" />
+              <Users className="w-7 h-7 text-white" />
             </div>
             <CardTitle className="text-2xl font-bold font-['Outfit']">Bon retour!</CardTitle>
             <CardDescription>
-              Connectez-vous pour accéder à votre compte
+              Connectez-vous pour accéder à vos tontines
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-4">
@@ -146,8 +146,8 @@ export const LoginPage = () => {
               <Button
                 type="submit"
                 className={`w-full h-12 rounded-full btn-press ${
-                  authMethod === "whatsapp" 
-                    ? "bg-[#25D366] hover:bg-[#25D366]/90" 
+                  authMethod === "whatsapp"
+                    ? "bg-[#25D366] hover:bg-[#25D366]/90"
                     : "bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
                 }`}
                 disabled={loading}

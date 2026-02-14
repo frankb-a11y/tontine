@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Badge } from "./ui/badge";
-import { Home, User, LogOut, Menu, X, LayoutDashboard, Car, Building, ShieldCheck, Users } from "lucide-react";
+import { User, LogOut, Menu, X, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 
 export const Navbar = () => {
@@ -40,51 +40,26 @@ export const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
             <div className="w-10 h-10 rounded-xl bg-[#1A4D2E] flex items-center justify-center">
-              <Home className="w-5 h-5 text-white" />
+              <Users className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-xl text-[#1A4D2E] font-['Outfit']">ApartCam</span>
+            <span className="font-bold text-xl text-[#1A4D2E] font-['Outfit']">TontineCam</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <Link 
-              to="/apartments" 
-              className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
-              data-testid="nav-apartments"
-            >
-              <Building className="w-4 h-4" />
-              Appartements
-            </Link>
-            <Link
-              to="/cars"
-              className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
-              data-testid="nav-cars"
-            >
-              <Car className="w-4 h-4" />
-              Voitures
-            </Link>
             {user && (
               <Link
                 to="/tontine"
-                className="text-stone-600 hover:text-[#D97757] font-medium transition-colors flex items-center gap-1"
+                className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors flex items-center gap-1"
                 data-testid="nav-tontine"
               >
                 <Users className="w-4 h-4" />
-                Tontines
-              </Link>
-            )}
-            {user?.role === "owner" && (
-              <Link 
-                to="/dashboard" 
-                className="text-stone-600 hover:text-[#1A4D2E] font-medium transition-colors"
-                data-testid="nav-dashboard"
-              >
-                Dashboard
+                Mes Tontines
               </Link>
             )}
             {user?.role === "admin" && (
-              <Link 
-                to="/admin" 
+              <Link
+                to="/admin"
                 className="text-[#D97757] hover:text-[#D97757]/80 font-medium transition-colors flex items-center gap-1"
                 data-testid="nav-admin"
               >
@@ -99,8 +74,8 @@ export const Navbar = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="ghost" 
+                  <Button
+                    variant="ghost"
                     className="flex items-center gap-2 h-10 px-4 rounded-full hover:bg-stone-100"
                     data-testid="user-menu-trigger"
                   >
@@ -123,10 +98,6 @@ export const Navbar = () => {
                   <DropdownMenuItem onClick={() => navigate('/tontine')} data-testid="menu-tontine">
                     <Users className="mr-2 h-4 w-4" />
                     Mes Tontines
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate('/dashboard')} data-testid="menu-dashboard">
-                    <LayoutDashboard className="mr-2 h-4 w-4" />
-                    Dashboard
                   </DropdownMenuItem>
                   {user.kyc_status !== "verified" && (
                     <DropdownMenuItem onClick={() => navigate('/kyc')} data-testid="menu-kyc">
@@ -167,7 +138,7 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
             className="md:hidden p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="mobile-menu-toggle"
@@ -180,22 +151,6 @@ export const Navbar = () => {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-stone-200">
             <div className="flex flex-col gap-2">
-              <Link 
-                to="/apartments" 
-                className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Building className="w-4 h-4" />
-                Appartements
-              </Link>
-              <Link 
-                to="/cars" 
-                className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Car className="w-4 h-4" />
-                Voitures
-              </Link>
               {user ? (
                 <>
                   <Link
@@ -204,49 +159,45 @@ export const Navbar = () => {
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <Users className="w-4 h-4" />
-                    Tontines
+                    Mes Tontines
                   </Link>
                   <Link
-                    to="/dashboard"
-                    className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
+                    to="/profile"
+                    className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg flex items-center gap-2"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Dashboard
-                  </Link>
-                  <Link 
-                    to="/profile" 
-                    className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
+                    <User className="w-4 h-4" />
                     Mon Profil
                   </Link>
                   {user.role === "admin" && (
-                    <Link 
-                      to="/admin" 
-                      className="px-4 py-3 text-[#D97757] hover:bg-stone-100 rounded-lg"
+                    <Link
+                      to="/admin"
+                      className="px-4 py-3 text-[#D97757] hover:bg-stone-100 rounded-lg flex items-center gap-2"
                       onClick={() => setMobileMenuOpen(false)}
                     >
+                      <ShieldCheck className="w-4 h-4" />
                       Administration
                     </Link>
                   )}
-                  <button 
+                  <button
                     onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
-                    className="px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg text-left"
+                    className="px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg text-left flex items-center gap-2"
                   >
+                    <LogOut className="w-4 h-4" />
                     Déconnexion
                   </button>
                 </>
               ) : (
                 <>
-                  <Link 
-                    to="/login" 
+                  <Link
+                    to="/login"
                     className="px-4 py-3 text-stone-600 hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     Connexion
                   </Link>
-                  <Link 
-                    to="/register" 
+                  <Link
+                    to="/register"
                     className="px-4 py-3 text-[#1A4D2E] font-medium hover:bg-stone-100 rounded-lg"
                     onClick={() => setMobileMenuOpen(false)}
                   >

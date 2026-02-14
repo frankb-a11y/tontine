@@ -2,14 +2,14 @@ services:
   # ===== MongoDB =====
   mongodb:
     image: mongo:7
-    container_name: apartcam-mongodb
+    container_name: tontinecam-mongodb
     restart: unless-stopped
     ports:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
     environment:
-      MONGO_INITDB_DATABASE: apartcam
+      MONGO_INITDB_DATABASE: tontinecam
     healthcheck:
       test: echo 'db.runCommand("ping").ok' | mongosh --quiet
       interval: 10s
@@ -21,7 +21,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: apartcam-backend
+    container_name: tontinecam-backend
     restart: unless-stopped
     ports:
       - "8001:8001"
@@ -30,28 +30,22 @@ services:
         condition: service_healthy
     environment:
       - MONGO_URL=mongodb://mongodb:27017
-      - DB_NAME=apartcam
-      - JWT_SECRET=${JWT_SECRET:-apartcam_secret_key_2025_cameroon}
+      - DB_NAME=tontinecam
+      - JWT_SECRET=${JWT_SECRET:-tontinecam_secret_key_2025_cameroon}
       - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
-      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
-      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
-      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-}
       - PAYPAL_CLIENT_ID=${PAYPAL_CLIENT_ID:-}
       - PAYPAL_CLIENT_SECRET=${PAYPAL_CLIENT_SECRET:-}
     volumes:
       - ./backend:/app
     networks:
-      - apartcam
+      - tontinecam
 
   # ===== Frontend (React) =====
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: apartcam-frontend
+    container_name: tontinecam-frontend
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -63,11 +57,11 @@ services:
       - ./frontend/src:/app/src
       - ./frontend/public:/app/public
     networks:
-      - apartcam
+      - tontinecam
 
 volumes:
   mongo_data:
 
 networks:
-  apartcam:
+  tontinecam:
     driver: bridge

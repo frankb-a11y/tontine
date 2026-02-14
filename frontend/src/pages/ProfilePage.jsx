@@ -6,40 +6,38 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import { toast } from "sonner";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
 import {
   User,
   Mail,
   Phone,
-  Calendar,
-  MapPin,
+  Users,
   Loader2,
-  Building
+  TrendingUp,
+  ShieldCheck
 } from "lucide-react";
 
 export const ProfilePage = () => {
   const { user, logout, token } = useAuth();
   const navigate = useNavigate();
-  const [bookings, setBookings] = useState([]);
+  const [tontines, setTontines] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchBookings = async () => {
+    const fetchTontines = async () => {
       try {
-        const response = await axios.get(`${API}/bookings`, {
+        const response = await axios.get(`${API}/tontines`, {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true
         });
-        setBookings(response.data);
+        setTontines(response.data);
       } catch (error) {
-        console.error("Error fetching bookings:", error);
+        console.error("Error fetching tontines:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchBookings();
+    fetchTontines();
   }, [token]);
 
   const formatPrice = (price) => {
@@ -80,11 +78,6 @@ export const ProfilePage = () => {
                     {user?.name?.charAt(0).toUpperCase()}
                   </div>
                 )}
-                {user?.is_owner && (
-                  <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-[#D97757] rounded-full flex items-center justify-center">
-                    <Building className="w-4 h-4 text-white" />
-                  </div>
-                )}
               </div>
 
               {/* Info */}
@@ -104,19 +97,25 @@ export const ProfilePage = () => {
                     </span>
                   )}
                 </div>
-                {user?.is_owner && (
-                  <Badge className="mt-3 bg-[#1A4D2E]">Propriétaire</Badge>
-                )}
+                <div className="flex items-center gap-2 mt-3">
+                  {user?.kyc_status === "verified" && (
+                    <Badge className="bg-green-600">
+                      <ShieldCheck className="w-3 h-3 mr-1" />
+                      KYC Vérifié
+                    </Badge>
+                  )}
+                </div>
               </div>
 
               {/* Actions */}
               <div className="flex gap-3">
-                {user?.is_owner && (
+                {user?.kyc_status !== "verified" && (
                   <Button
-                    onClick={() => navigate("/dashboard")}
+                    onClick={() => navigate("/kyc")}
                     className="rounded-full bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
                   >
-                    Dashboard
+                    <ShieldCheck className="w-4 h-4 mr-2" />
+                    Vérifier KYC
                   </Button>
                 )}
                 <Button
@@ -132,70 +131,56 @@ export const ProfilePage = () => {
           </CardContent>
         </Card>
 
-        {/* Bookings */}
+        {/* Tontine Memberships */}
         <Card className="rounded-2xl border-stone-200">
           <CardHeader>
-            <CardTitle className="font-['Outfit']">Mes Réservations</CardTitle>
+            <CardTitle className="font-['Outfit']">Mes Tontines</CardTitle>
           </CardHeader>
           <CardContent>
-            {bookings.length === 0 ? (
+            {tontines.length === 0 ? (
               <div className="text-center py-12">
-                <Calendar className="w-12 h-12 text-stone-400 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-stone-900 mb-2">Aucune réservation</h3>
-                <p className="text-stone-500 mb-4">Vous n'avez pas encore effectué de réservation</p>
+                <Users className="w-12 h-12 text-stone-400 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-stone-900 mb-2">Aucune tontine</h3>
+                <p className="text-stone-500 mb-4">Vous n'avez pas encore rejoint de tontine</p>
                 <Button
-                  onClick={() => navigate("/apartments")}
+                  onClick={() => navigate("/tontine")}
                   className="rounded-full bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
                 >
-                  Explorer les appartements
+                  Explorer les tontines
                 </Button>
               </div>
             ) : (
-              <div className="space-y-4" data-testid="user-bookings-list">
-                {bookings.map(booking => (
+              <div className="space-y-4" data-testid="user-tontines-list">
+                {tontines.map(tontine => (
                   <div
-                    key={booking.booking_id}
+                    key={tontine.tontine_id}
                     className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-stone-50 rounded-xl gap-4"
                   >
                     <div>
-                      <p className="text-sm text-stone-500 mb-1">
-                        Réservation #{booking.booking_id.slice(-8)}
-                      </p>
                       <p className="font-semibold text-stone-900 flex items-center gap-2">
-                        <Calendar className="w-4 h-4" />
-                        {format(new Date(booking.check_in), "d MMM", { locale: fr })} - {format(new Date(booking.check_out), "d MMM yyyy", { locale: fr })}
+                        <Users className="w-4 h-4 text-[#1A4D2E]" />
+                        {tontine.name}
                       </p>
                       <p className="text-sm text-stone-600 mt-1">
-                        {booking.guests} voyageur(s)
+                        {tontine.members?.length || 0} membre(s) · Cycle: {tontine.cycle || "mensuel"}
                       </p>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
                         <p className="text-lg font-bold text-[#1A4D2E]">
-                          {formatPrice(booking.total_price)} XAF
+                          {formatPrice(tontine.contribution_amount || 0)} XAF
                         </p>
-                        <div className="flex gap-2 mt-1">
-                          <Badge variant={booking.payment_status === 'paid' ? 'default' : 'secondary'}>
-                            {booking.payment_status === 'paid' ? 'Payé' : 'En attente'}
-                          </Badge>
-                          <Badge 
-                            variant={
-                              booking.status === 'confirmed' ? 'default' : 
-                              booking.status === 'cancelled' ? 'destructive' : 'secondary'
-                            }
-                          >
-                            {booking.status === 'confirmed' ? 'Confirmé' : 
-                             booking.status === 'cancelled' ? 'Annulé' : 'En attente'}
-                          </Badge>
-                        </div>
+                        <Badge variant={tontine.status === 'active' ? 'default' : 'secondary'}>
+                          {tontine.status === 'active' ? 'Actif' : 'En attente'}
+                        </Badge>
                       </div>
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => navigate(`/apartments/${booking.apartment_id}`)}
+                        onClick={() => navigate(`/tontine/${tontine.tontine_id}`)}
                         className="rounded-full"
                       >
-                        Voir l'appartement
+                        Voir détails
                       </Button>
                     </div>
                   </div>

@@ -1,28 +1,26 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../App";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
-import { RadioGroup, RadioGroupItem } from "../components/ui/radio-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Mail, Lock, User, Phone, Building, UserCheck, MessageCircle } from "lucide-react";
+import { Loader2, Mail, Lock, User, Phone, Users, MessageCircle } from "lucide-react";
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { register, loginWithGoogle } = useAuth();
-  
-  const [authMethod, setAuthMethod] = useState("whatsapp"); // 'email' or 'whatsapp'
+
+  const [authMethod, setAuthMethod] = useState("whatsapp");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     whatsapp: "",
     password: "",
     confirmPassword: "",
-    role: searchParams.get("owner") === "true" ? "owner" : "client"
+    role: "client"
   });
   const [loading, setLoading] = useState(false);
 
@@ -63,10 +61,10 @@ export const RegisterPage = () => {
         whatsapp: authMethod === "whatsapp" ? formData.whatsapp : null,
         phone: authMethod === "whatsapp" ? formData.whatsapp : null,
         password: formData.password,
-        role: formData.role
+        role: "client"
       });
       toast.success("Compte créé avec succès!");
-      navigate("/dashboard");
+      navigate("/tontine");
     } catch (error) {
       toast.error(error.response?.data?.detail || "Erreur lors de l'inscription");
     } finally {
@@ -80,11 +78,11 @@ export const RegisterPage = () => {
         <Card className="rounded-3xl border-stone-200 shadow-xl">
           <CardHeader className="text-center pb-2">
             <div className="w-14 h-14 rounded-2xl bg-[#1A4D2E] flex items-center justify-center mx-auto mb-4">
-              <Building className="w-7 h-7 text-white" />
+              <Users className="w-7 h-7 text-white" />
             </div>
             <CardTitle className="text-2xl font-bold font-['Outfit']">Créer un compte</CardTitle>
             <CardDescription>
-              Rejoignez ApartCam pour réserver ou publier
+              Rejoignez TontineCam pour gérer vos tontines
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-4">
@@ -127,37 +125,6 @@ export const RegisterPage = () => {
                 </TabsTrigger>
               </TabsList>
             </Tabs>
-
-            {/* Role Selection */}
-            <div className="mb-6">
-              <Label className="mb-3 block">Je suis :</Label>
-              <RadioGroup 
-                value={formData.role} 
-                onValueChange={(value) => setFormData(prev => ({ ...prev, role: value }))}
-                className="grid grid-cols-2 gap-4"
-              >
-                <div>
-                  <RadioGroupItem value="client" id="client" className="peer sr-only" />
-                  <Label
-                    htmlFor="client"
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#1A4D2E] peer-data-[state=checked]:bg-[#1A4D2E]/5 transition-all"
-                  >
-                    <UserCheck className="w-5 h-5 text-[#1A4D2E]" />
-                    <span className="font-medium text-sm">Client</span>
-                  </Label>
-                </div>
-                <div>
-                  <RadioGroupItem value="owner" id="owner" className="peer sr-only" />
-                  <Label
-                    htmlFor="owner"
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-stone-200 cursor-pointer peer-data-[state=checked]:border-[#D97757] peer-data-[state=checked]:bg-[#D97757]/5 transition-all"
-                  >
-                    <Building className="w-5 h-5 text-[#D97757]" />
-                    <span className="font-medium text-sm">Propriétaire</span>
-                  </Label>
-                </div>
-              </RadioGroup>
-            </div>
 
             {/* Registration Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -257,8 +224,8 @@ export const RegisterPage = () => {
               <Button
                 type="submit"
                 className={`w-full h-12 rounded-full btn-press ${
-                  authMethod === "whatsapp" 
-                    ? "bg-[#25D366] hover:bg-[#25D366]/90" 
+                  authMethod === "whatsapp"
+                    ? "bg-[#25D366] hover:bg-[#25D366]/90"
                     : "bg-[#1A4D2E] hover:bg-[#1A4D2E]/90"
                 }`}
                 disabled={loading}

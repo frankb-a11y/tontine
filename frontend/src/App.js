@@ -7,18 +7,11 @@ import { Toaster, toast } from "sonner";
 // Components
 import { Navbar } from "./components/Navbar";
 import { HomePage } from "./pages/HomePage";
-import { ApartmentsPage } from "./pages/ApartmentsPage";
-import { ApartmentDetailPage } from "./pages/ApartmentDetailPage";
-import { CarsPage } from "./pages/CarsPage";
-import { CarDetailPage } from "./pages/CarDetailPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
-import { DashboardPage } from "./pages/DashboardPage";
 import { AdminDashboard } from "./pages/AdminDashboard";
-import { BookingPage } from "./pages/BookingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { KYCPage } from "./pages/KYCPage";
-import { WhatsAppBookingPage } from "./pages/WhatsAppBookingPage";
 import { TontinePage } from "./pages/TontinePage";
 import { TontineDetailPage } from "./pages/TontineDetailPage";
 
@@ -116,7 +109,7 @@ const AuthCallback = () => {
     const processAuth = async () => {
       const hash = location.hash;
       const sessionId = hash.split('session_id=')[1];
-      
+
       if (!sessionId) {
         navigate('/login');
         return;
@@ -128,7 +121,7 @@ const AuthCallback = () => {
         localStorage.setItem("token", response.data.token);
         setUser(response.data.user);
         toast.success("Connexion réussie!");
-        navigate('/dashboard', { state: { user: response.data.user } });
+        navigate('/tontine', { state: { user: response.data.user } });
       } catch (error) {
         toast.error("Erreur d'authentification");
         navigate('/login');
@@ -161,7 +154,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
     }
     if (!loading && user && requiredRole && user.role !== requiredRole) {
       toast.error("Accès non autorisé");
-      navigate('/dashboard');
+      navigate('/tontine');
     }
   }, [user, loading, navigate, location.state, requiredRole]);
 
@@ -187,7 +180,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
 // App Router
 const AppRouter = () => {
   const location = useLocation();
-  
+
   // Check for session_id in URL fragment - must be synchronous
   if (location.hash?.includes('session_id=')) {
     return <AuthCallback />;
@@ -196,22 +189,15 @@ const AppRouter = () => {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/apartments" element={<ApartmentsPage />} />
-      <Route path="/apartments/:id" element={<ApartmentDetailPage />} />
-      <Route path="/cars" element={<CarsPage />} />
-      <Route path="/cars/:id" element={<CarDetailPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
-      <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>} />
-      <Route path="/booking/:type/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/kyc" element={<ProtectedRoute><KYCPage /></ProtectedRoute>} />
       <Route path="/tontine" element={<ProtectedRoute><TontinePage /></ProtectedRoute>} />
       <Route path="/tontine/:tontineId" element={<ProtectedRoute><TontineDetailPage /></ProtectedRoute>} />
       <Route path="/tontine/join/:inviteCode" element={<ProtectedRoute><TontinePage /></ProtectedRoute>} />
-      <Route path="/whatsapp-booking" element={<WhatsAppBookingPage />} />
     </Routes>
   );
 };
